@@ -1,39 +1,3 @@
-================================================================================
-湾城疾驰 · Bay City Drive — 第三方开源许可与素材声明 (THIRD-PARTY NOTICES)
-================================================================================
-
-本项目原创内容版权归 Copyright (c) 2026 idefav 所有，仅限个人学习与研究，禁止商业用途与二次分发
-（详见同目录 LICENSE 文件）。
-
-本发布包包含以下第三方开源组件、公共领域（CC0）素材及离线语音推理成品，均依其各自原有许可保留完整归属与条款：
-
-1. 运行时开源库
-   - Three.js r180 — MIT License (Copyright © 2010-2025 three.js authors)
-   - three-mesh-bvh — MIT License (Copyright (c) 2018 Garrett Johnson)
-   - Meshoptimizer / Meshopt Decoder — MIT License (Copyright (C) 2016-2024 Arseny Kapoulkine)
-   - Rapier 3D by Dimforge — Apache License 2.0
-   - Basis Universal by Binomial — Apache License 2.0
-
-2. 公共领域（CC0）环境与 PBR 表面材质（Poly Haven）
-   - Qwantani Sunset Pure Sky (Greg Zaal, Jarod Guest): https://polyhaven.com/a/qwantani_sunset_puresky
-   - Asphalt 02 (Rob Tuytel): https://polyhaven.com/a/asphalt_02
-   - Concrete Wall 006 (Charlotte Baglioni, Dario Barresi): https://polyhaven.com/a/concrete_wall_006
-   - Pavement 02 (Charlotte Baglioni, Dario Barresi): https://polyhaven.com/a/pavement_02
-   - Poly Haven License (CC0): https://polyhaven.com/license
-
-3. 中文离线语音提示音频
-   - 41 条固定普通话语音提示由本地 Piper 1.5+ 与 zh_CN-chaowen-medium 离线推理生成，
-     游戏发布包仅包含推理生成的 WAV 录音成品，不包含模型权重或分词器。
-   - Piper Voices 仓库许可：MIT；zh_CN-chaowen-medium 中文语音数据集（OHF-Voice）：CC0。
-   - 模型卡：https://huggingface.co/rhasspy/piper-voices/blob/main/zh/zh_CN/chaowen/medium/MODEL_CARD
-
-4. 品牌与非官方说明
-   - 本项目所有车模、临湾市路网、建筑、交通设施与音效均为自主建模或程序化合成，未收录任何厂商
-     CAD、照片贴图或 GTA 原始资产。小米、宝马及 GTA 等品牌标识均归各自权利人所有。
-
-以下附各开源库完整许可原文（与 play/NOTICE.txt 一致）：
-================================================================================
-
 Bay City Drive / 湾城疾驰
 
 Three.js

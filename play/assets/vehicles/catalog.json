@@ -52,10 +52,10 @@
       }
     },
     "paint": {
-      "color": "#ffcc04",
-      "roughness": 0.255,
-      "metalness": 0.275,
-      "clearcoat": 0.68
+      "color": "#ffcb00",
+      "roughness": 0.17,
+      "metalness": 0.06,
+      "clearcoat": 0.92
     },
     "lights": {
       "position": [
