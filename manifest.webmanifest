@@ -1,0 +1,35 @@
+{
+  "name": "湾城疾驰 · Bay City Drive",
+  "short_name": "湾城疾驰",
+  "description": "WebGL 2 实时光线追踪 3D 城市驾驶与竞速演示（仅限个人研究，禁止商用）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#090d14",
+  "theme_color": "#0a0f16",
+  "lang": "zh-CN",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./site/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "直接进入 3D 临湾市",
+      "short_name": "3D 游戏",
+      "url": "./play/",
+      "description": "直接启动 Bay City Drive WebGL 2 实时光追正式版"
+    },
+    {
+      "name": "打开湾城建模库",
+      "short_name": "建模库",
+      "url": "./play/library.html",
+      "description": "检视临湾市可复用 3D 资产、材质与碰撞框"
+    }
+  ]
+}

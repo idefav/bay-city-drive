@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  湾城建模库 · Bay City Drive Asset Library (Web Release Build)
+  Copyright (c) 2026 idefav. All Rights Reserved.
+  NON-COMMERCIAL PERSONAL RESEARCH ONLY. See ../LICENSE and ./NOTICE.txt.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0e12" />
+    <meta name="copyright" content="Copyright (c) 2026 idefav. Non-Commercial Personal Research Only." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b0e12'/%3E%3Cpath d='M8 34V14h10v20zm14 0V8h10v26zm14 0V20h6v14z' fill='%23f5cd28'/%3E%3C/svg%3E" />
+    <title>湾城建模库 · Asset Library</title>
+    <script type="module" crossorigin src="./assets/library-DcUmmsLl.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-TbUKJhyT.js">
+    <link rel="modulepreload" crossorigin href="./assets/registry-DtvGD1x4.js">
+    <link rel="stylesheet" crossorigin href="./assets/library-DLAGrAS0.css">
+  </head>
+  <body>
+    <main class="library-shell">
+      <aside>
+        <header><small>BAY CITY DRIVE</small><h1>可复用建模库</h1><p id="summary">正在读取目录…</p></header>
+        <label class="search"><span>搜索</span><input id="search" type="search" placeholder="名称、ID 或标签" /></label>
+        <nav id="categories" aria-label="资产类别"></nav>
+        <section id="assets" class="asset-list" aria-live="polite"></section>
+      </aside>
+      <section class="viewer">
+        <canvas id="preview"></canvas>
+        <div class="viewer-bar"><button id="collision" aria-pressed="false">碰撞框</button><button id="materials" aria-pressed="false">材质检查</button><button id="lights" aria-pressed="true">灯具开启</button><label id="season-control">季节 <select id="season"><option value="0">春</option><option value="1" selected>夏</option><option value="2">秋</option><option value="3">冬</option></select></label><label id="wind-control">风速 <input id="wind" type="range" min="0" max="12" step="0.2" value="1.4" /><output id="wind-value">1.4 m/s</output></label><button id="reset">重置视角</button><span>拖动旋转 · 滚轮缩放</span></div>
+        <div class="inspect">
+          <label>模型层级
+            <select id="lod"><option value="auto">自动</option><option value="high">LOD 0 · 原始</option><option value="mid">LOD 1 · 中景</option><option value="far">LOD 2 · 远景</option></select>
+          </label>
+          <span id="triangles"></span>
+          <button id="copy">复制 ID</button>
+        </div>
+        <span id="feedback" role="status" hidden></span>
+      </section>
+      <article id="details" aria-label="模型信息" aria-live="polite"><h2>选择一个资产</h2><p>查看尺寸、材质和地图引用</p></article>
+    </main>
+  </body>
+</html>

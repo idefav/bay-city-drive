@@ -1,0 +1,1291 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "bus-shelter-modern",
+      "name": "现代公交候车亭",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "街道设施",
+      "tags": [
+        "公交站",
+        "候车亭",
+        "玻璃"
+      ],
+      "source": "assets/bus-shelter-modern/model.glb",
+      "bounds": {
+        "min": [
+          -2.4000000953674316,
+          0,
+          -0.7100000381469727
+        ],
+        "max": [
+          2.4000000953674316,
+          2.609999895095825,
+          0.8700000047683716
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Bench leg",
+        "Bench leg.001",
+        "Bench leg.002",
+        "Bench seat",
+        "Canopy",
+        "Frame post",
+        "Frame post.001",
+        "Glass back",
+        "Route display",
+        "Route panel"
+      ],
+      "materials": [
+        "Dark",
+        "Glass",
+        "Metal",
+        "White"
+      ],
+      "collision": "bounds",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/bus-shelter-modern/source.blend"
+      },
+      "model": "models/750f25ad076f912b4f80.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/750f25ad076f912b4f80.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/9aad5542d3b16f4a78c7.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/327a8f585530222c58c9.glb"
+        }
+      ],
+      "preview": "previews/bus-shelter-modern.webp"
+    },
+    {
+      "id": "coastal-palm",
+      "name": "滨海棕榈树",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "城市植被",
+      "tags": [
+        "棕榈",
+        "滨海"
+      ],
+      "source": "assets/coastal-palm/model.glb",
+      "bounds": {
+        "min": [
+          -3.3624415397644043,
+          -0.009624249301850796,
+          -3.279010772705078
+        ],
+        "max": [
+          3.3607773780822754,
+          7.337920188903809,
+          3.277514934539795
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "FoliageSummer.001",
+        "Trunk.001"
+      ],
+      "materials": [
+        "Bark",
+        "LeafSummer",
+        "LeafSummerDeep",
+        "LeafSummerLight"
+      ],
+      "collision": "none",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/coastal-palm/source.blend"
+      },
+      "nature": {
+        "species": "palm",
+        "seasonVariants": {
+          "spring": [
+            "FoliageSummer"
+          ],
+          "summer": [
+            "FoliageSummer"
+          ],
+          "autumn": [
+            "FoliageSummer"
+          ],
+          "winter": [
+            "FoliageSummer"
+          ]
+        },
+        "wind": {
+          "stiffness": 0.28,
+          "amplitude": 0.16
+        },
+        "snowLoad": 0,
+        "snowNodes": [],
+        "visibleTriangles": {
+          "spring": 1784,
+          "summer": 1784,
+          "autumn": 1784,
+          "winter": 1784
+        }
+      },
+      "model": "models/5edbb8edbc5b236936f3.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/5edbb8edbc5b236936f3.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/11a42e615d512f9754d0.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/2010b3a4957f80567ac7.glb"
+        }
+      ],
+      "preview": "previews/coastal-palm.webp"
+    },
+    {
+      "id": "ev-charging-station",
+      "name": "新能源充电桩",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "街道设施",
+      "tags": [
+        "充电桩",
+        "新能源",
+        "停车场"
+      ],
+      "source": "assets/ev-charging-station/model.glb",
+      "bounds": {
+        "min": [
+          -0.28999999165534973,
+          0,
+          -0.23000000417232513
+        ],
+        "max": [
+          0.34404489398002625,
+          1.559999942779541,
+          0.23000000417232513
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "CCS handle",
+        "Cabinet",
+        "Charging cable",
+        "Plinth",
+        "Status light",
+        "Status screen"
+      ],
+      "materials": [
+        "Concrete",
+        "Dark",
+        "Glass",
+        "Green",
+        "Metal"
+      ],
+      "collision": "bounds",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/ev-charging-station/source.blend"
+      },
+      "model": "models/78ed16b76e5ff31c6399.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/78ed16b76e5ff31c6399.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/df615ea883eec97fd080.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/0b34cd912108bf8b6f5b.glb"
+        }
+      ],
+      "preview": "previews/ev-charging-station.webp"
+    },
+    {
+      "id": "fire-hydrant-cn",
+      "name": "中国式消防栓",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "街道设施",
+      "tags": [
+        "消防栓",
+        "消防"
+      ],
+      "source": "assets/fire-hydrant-cn/model.glb",
+      "bounds": {
+        "min": [
+          -0.2550000250339508,
+          0,
+          -0.20000000298023224
+        ],
+        "max": [
+          0.2549999952316284,
+          0.8450000286102295,
+          0.20000000298023224
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Barrel",
+        "Domed cap",
+        "Foot.001",
+        "Side outlet",
+        "Side outlet.001"
+      ],
+      "materials": [
+        "Brass",
+        "HydrantRed"
+      ],
+      "collision": "bounds",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/fire-hydrant-cn/source.blend"
+      },
+      "model": "models/2d4aabf01b2539f75dca.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/2d4aabf01b2539f75dca.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/902e6dc5e7ee282abca5.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/9032e4331ddbb82de621.glb"
+        }
+      ],
+      "preview": "previews/fire-hydrant-cn.webp"
+    },
+    {
+      "id": "guardrail-4m",
+      "name": "四米道路护栏",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "街道设施",
+      "tags": [
+        "护栏",
+        "道路",
+        "碰撞"
+      ],
+      "source": "assets/guardrail-4m/model.glb",
+      "bounds": {
+        "min": [
+          -2,
+          0,
+          -0.10750000178813934
+        ],
+        "max": [
+          2,
+          0.8399999737739563,
+          0.05999999865889549
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Post",
+        "Post.001",
+        "Post.002",
+        "W beam",
+        "W beam.001"
+      ],
+      "materials": [
+        "Metal"
+      ],
+      "collision": "bounds",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/guardrail-4m/source.blend"
+      },
+      "model": "models/d482d8c80db9d1a9bb63.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/d482d8c80db9d1a9bb63.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/6fa989021f9deee38285.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/a3fbf518e7d3f6658bd2.glb"
+        }
+      ],
+      "preview": "previews/guardrail-4m.webp"
+    },
+    {
+      "id": "harbor-sea-hibiscus",
+      "name": "滨海黄槿",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "城市植被",
+      "tags": [
+        "黄槿",
+        "滨海",
+        "季节"
+      ],
+      "source": "assets/harbor-sea-hibiscus/model.glb",
+      "bounds": {
+        "min": [
+          -1.9327642917633057,
+          0.006428232416510582,
+          -1.890288233757019
+        ],
+        "max": [
+          1.9379808902740479,
+          2.6529035568237305,
+          1.9158825874328613
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Branches.002",
+        "FoliageAutumn.002",
+        "FoliageSpring.002",
+        "FoliageSummer.003",
+        "FoliageWinter.002",
+        "Snow.002"
+      ],
+      "materials": [
+        "Bark",
+        "LeafAutumn",
+        "LeafAutumnDeep",
+        "LeafAutumnLight",
+        "LeafSpring",
+        "LeafSpringDeep",
+        "LeafSpringLight",
+        "LeafSummer",
+        "LeafSummerDeep",
+        "LeafSummerLight",
+        "LeafWinter",
+        "LeafWinterDeep",
+        "LeafWinterLight",
+        "Snow"
+      ],
+      "collision": "none",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/harbor-sea-hibiscus/source.blend"
+      },
+      "nature": {
+        "species": "sea-hibiscus",
+        "seasonVariants": {
+          "spring": [
+            "FoliageSpring"
+          ],
+          "summer": [
+            "FoliageSummer"
+          ],
+          "autumn": [
+            "FoliageAutumn"
+          ],
+          "winter": [
+            "FoliageWinter"
+          ]
+        },
+        "wind": {
+          "stiffness": 0.42,
+          "amplitude": 0.11
+        },
+        "snowLoad": 0.08,
+        "snowNodes": [
+          "Snow"
+        ],
+        "visibleTriangles": {
+          "spring": 3378,
+          "summer": 3378,
+          "autumn": 3378,
+          "winter": 3938
+        }
+      },
+      "model": "models/3b44f17995511137d3da.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/3b44f17995511137d3da.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/5f680a8d378c85b2479e.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/7001fcf31a3d629e77f6.glb"
+        }
+      ],
+      "preview": "previews/harbor-sea-hibiscus.webp"
+    },
+    {
+      "id": "linwan-rain-tree",
+      "name": "临湾雨树",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "城市植被",
+      "tags": [
+        "雨树",
+        "行道树",
+        "季节"
+      ],
+      "source": "assets/linwan-rain-tree/model.glb",
+      "bounds": {
+        "min": [
+          -4.1684112548828125,
+          -0.006945263594388962,
+          -3.284252882003784
+        ],
+        "max": [
+          4.122079372406006,
+          5.633781433105469,
+          3.3016092777252197
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Branches.001",
+        "FoliageAutumn.001",
+        "FoliageSpring.001",
+        "FoliageSummer.002",
+        "FoliageWinter.001",
+        "Snow.001",
+        "Trunk.002"
+      ],
+      "materials": [
+        "Bark",
+        "LeafAutumn",
+        "LeafAutumnDeep",
+        "LeafAutumnLight",
+        "LeafSpring",
+        "LeafSpringDeep",
+        "LeafSpringLight",
+        "LeafSummer",
+        "LeafSummerDeep",
+        "LeafSummerLight",
+        "LeafWinter",
+        "LeafWinterDeep",
+        "LeafWinterLight",
+        "Snow"
+      ],
+      "collision": "none",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/linwan-rain-tree/source.blend"
+      },
+      "nature": {
+        "species": "rain-tree",
+        "seasonVariants": {
+          "spring": [
+            "FoliageSpring"
+          ],
+          "summer": [
+            "FoliageSummer"
+          ],
+          "autumn": [
+            "FoliageAutumn"
+          ],
+          "winter": [
+            "FoliageWinter"
+          ]
+        },
+        "wind": {
+          "stiffness": 0.54,
+          "amplitude": 0.085
+        },
+        "snowLoad": 0.2,
+        "snowNodes": [
+          "Snow"
+        ],
+        "visibleTriangles": {
+          "spring": 4000,
+          "summer": 4000,
+          "autumn": 4000,
+          "winter": 4800
+        }
+      },
+      "model": "models/9b3da0a82868584e6cec.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/9b3da0a82868584e6cec.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/944f41bbba7c69228dbc.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/618f5216c85899480c63.glb"
+        }
+      ],
+      "preview": "previews/linwan-rain-tree.webp"
+    },
+    {
+      "id": "street-bench-wood",
+      "name": "木质街道座椅",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "街道设施",
+      "tags": [
+        "座椅",
+        "公园",
+        "人行道"
+      ],
+      "source": "assets/street-bench-wood/model.glb",
+      "bounds": {
+        "min": [
+          -0.8999999761581421,
+          0.04613489657640457,
+          -0.25999999046325684
+        ],
+        "max": [
+          0.8999999761581421,
+          0.8440893888473511,
+          0.2847859263420105
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Cast frame",
+        "Cast frame.001",
+        "Timber slat",
+        "Timber slat.001",
+        "Timber slat.002",
+        "Timber slat.003",
+        "Timber slat.004",
+        "Timber slat.005"
+      ],
+      "materials": [
+        "Bark",
+        "Metal"
+      ],
+      "collision": "bounds",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/street-bench-wood/source.blend"
+      },
+      "model": "models/7092f350003ffb509791.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/7092f350003ffb509791.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/1d533a17af75413bf326.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/dddfcf904077e12ef0c9.glb"
+        }
+      ],
+      "preview": "previews/street-bench-wood.webp"
+    },
+    {
+      "id": "street-bollard",
+      "name": "人行道隔离柱",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "街道设施",
+      "tags": [
+        "隔离柱",
+        "人行道"
+      ],
+      "source": "assets/street-bollard/model.glb",
+      "bounds": {
+        "min": [
+          -0.15000000596046448,
+          0,
+          -0.15000000596046448
+        ],
+        "max": [
+          0.15000000596046448,
+          0.8600000143051147,
+          0.15000000596046448
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Body",
+        "Foot",
+        "Reflector"
+      ],
+      "materials": [
+        "Dark",
+        "Metal",
+        "White"
+      ],
+      "collision": "bounds",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/street-bollard/source.blend"
+      },
+      "model": "models/6e1ddf9ecbce7850b770.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/6e1ddf9ecbce7850b770.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/13fef54f7d832a2d9733.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/15c432a8794fb0ae24f0.glb"
+        }
+      ],
+      "preview": "previews/street-bollard.webp"
+    },
+    {
+      "id": "street-lamp-led",
+      "name": "现代 LED 路灯",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "照明",
+      "tags": [
+        "路灯",
+        "LED",
+        "道路"
+      ],
+      "source": "assets/street-lamp-led/model.glb",
+      "bounds": {
+        "min": [
+          -0.07500000298023224,
+          0,
+          -0.13500000536441803
+        ],
+        "max": [
+          1.899999976158142,
+          9.353260040283203,
+          0.13500000536441803
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "LED diffuser",
+        "LED housing",
+        "Swan neck",
+        "Tapered pole"
+      ],
+      "materials": [
+        "Dark",
+        "Metal",
+        "White"
+      ],
+      "collision": "none",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/street-lamp-led/source.blend"
+      },
+      "model": "models/60c3581a5f47bf98abd1.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/60c3581a5f47bf98abd1.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/5faf803f6d0778bff701.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/80aed138c1c54945718b.glb"
+        }
+      ],
+      "preview": "previews/street-lamp-led.webp"
+    },
+    {
+      "id": "traffic-light-cn",
+      "name": "中国式交通信号灯",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "道路设施",
+      "tags": [
+        "信号灯",
+        "交通",
+        "路口"
+      ],
+      "source": "assets/traffic-light-cn/model.glb",
+      "bounds": {
+        "min": [
+          -0.5299999713897705,
+          0,
+          -0.2849999964237213
+        ],
+        "max": [
+          6.300000190734863,
+          6.25,
+          0.11999999731779099
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Arm",
+        "ArrowLeft",
+        "ArrowRight",
+        "BikeHousing",
+        "BikeStop",
+        "BikeWalk",
+        "LensGreen",
+        "LensGreenVisor",
+        "LensRed",
+        "LensRedVisor",
+        "LensYellow",
+        "LensYellowVisor",
+        "PedHousing",
+        "PedStop",
+        "PedWalk",
+        "Pole",
+        "VehicleHousing"
+      ],
+      "materials": [
+        "Amber",
+        "Dark",
+        "Green",
+        "Metal",
+        "Red",
+        "White"
+      ],
+      "collision": "none",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/traffic-light-cn/source.blend"
+      },
+      "model": "models/9129e2f495efcad3ca96.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/9129e2f495efcad3ca96.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/2687e9f82d03cc6a51e6.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/833cdf4f27f3b6fa581b.glb"
+        }
+      ],
+      "preview": "previews/traffic-light-cn.webp"
+    },
+    {
+      "id": "urban-camphor-tree",
+      "name": "城市香樟行道树",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "城市植被",
+      "tags": [
+        "香樟",
+        "行道树"
+      ],
+      "source": "assets/urban-camphor-tree/model.glb",
+      "bounds": {
+        "min": [
+          -2.8845303058624268,
+          -0.0038114283233880997,
+          -2.814638614654541
+        ],
+        "max": [
+          2.9338085651397705,
+          5.840942859649658,
+          2.8386662006378174
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Branches",
+        "FoliageAutumn",
+        "FoliageSpring",
+        "FoliageSummer",
+        "FoliageWinter",
+        "Snow",
+        "Trunk"
+      ],
+      "materials": [
+        "Bark",
+        "LeafAutumn",
+        "LeafAutumnDeep",
+        "LeafAutumnLight",
+        "LeafSpring",
+        "LeafSpringDeep",
+        "LeafSpringLight",
+        "LeafSummer",
+        "LeafSummerDeep",
+        "LeafSummerLight",
+        "LeafWinter",
+        "LeafWinterDeep",
+        "LeafWinterLight",
+        "Snow"
+      ],
+      "collision": "none",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/urban-camphor-tree/source.blend"
+      },
+      "nature": {
+        "species": "camphor",
+        "seasonVariants": {
+          "spring": [
+            "FoliageSpring"
+          ],
+          "summer": [
+            "FoliageSummer"
+          ],
+          "autumn": [
+            "FoliageAutumn"
+          ],
+          "winter": [
+            "FoliageWinter"
+          ]
+        },
+        "wind": {
+          "stiffness": 0.72,
+          "amplitude": 0.055
+        },
+        "snowLoad": 0.5,
+        "snowNodes": [
+          "Snow"
+        ],
+        "visibleTriangles": {
+          "spring": 3188,
+          "summer": 3188,
+          "autumn": 3188,
+          "winter": 3908
+        }
+      },
+      "model": "models/379c2b216b074aa817aa.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/379c2b216b074aa817aa.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/e5da10405da2acc3f39f.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/ecbfa8bc75055ac5c163.glb"
+        }
+      ],
+      "preview": "previews/urban-camphor-tree.webp"
+    },
+    {
+      "id": "vehicle-led-projector",
+      "name": "车辆 LED 投射灯",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "车辆零件",
+      "tags": [
+        "车灯",
+        "LED",
+        "投射模组"
+      ],
+      "source": "assets/vehicle-led-projector/model.glb",
+      "bounds": {
+        "min": [
+          -0.10499999672174454,
+          0,
+          -0.10499999672174454
+        ],
+        "max": [
+          0.10499999672174454,
+          0.2409999966621399,
+          0.10499999672174454
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Emitter",
+        "Optical lens",
+        "Projector barrel"
+      ],
+      "materials": [
+        "Dark",
+        "Glass",
+        "White"
+      ],
+      "collision": "none",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/vehicle-led-projector/source.blend"
+      },
+      "model": "models/5062c28c1b9c3c6d537a.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/5062c28c1b9c3c6d537a.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/43e2f4a3a9f68e3eb187.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/b8b79713733c036c69fe.glb"
+        }
+      ],
+      "preview": "previews/vehicle-led-projector.webp"
+    },
+    {
+      "id": "vehicle-wheel-performance",
+      "name": "高性能车辆轮组",
+      "version": 1,
+      "unit": "m",
+      "instanced": true,
+      "category": "车辆零件",
+      "tags": [
+        "轮胎",
+        "轮毂",
+        "刹车盘"
+      ],
+      "source": "assets/vehicle-wheel-performance/model.glb",
+      "bounds": {
+        "min": [
+          -0.4300000071525574,
+          0.10892193764448166,
+          -0.36000004410743713
+        ],
+        "max": [
+          0.36000004410743713,
+          0.6110780835151672,
+          0.36000004410743713
+        ]
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "anchors": {
+        "ground": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0
+        }
+      },
+      "nodes": [
+        "Forged spoke",
+        "Forged spoke.001",
+        "Forged spoke.002",
+        "Forged spoke.003",
+        "Forged spoke.004",
+        "Forged spoke.005",
+        "Forged spoke.006",
+        "Forged spoke.007",
+        "Forged spoke.008",
+        "Forged spoke.009",
+        "Rim",
+        "Rotor",
+        "Tyre"
+      ],
+      "materials": [
+        "Concrete",
+        "Metal",
+        "Rubber"
+      ],
+      "collision": "none",
+      "license": "Project original",
+      "attribution": {
+        "author": "Bay City Drive",
+        "license": "Project original",
+        "source": "assets-source/library/assets/vehicle-wheel-performance/source.blend"
+      },
+      "model": "models/5b98593ebf07d78290fe.glb",
+      "lods": [
+        {
+          "name": "high",
+          "maxDistance": 80,
+          "model": "models/5b98593ebf07d78290fe.glb"
+        },
+        {
+          "name": "mid",
+          "maxDistance": 220,
+          "model": "models/a8fc26ad70a18fa9f568.glb"
+        },
+        {
+          "name": "far",
+          "maxDistance": 1000,
+          "model": "models/f1736f27526737ed51f6.glb"
+        }
+      ],
+      "preview": "previews/vehicle-wheel-performance.webp"
+    }
+  ]
+}

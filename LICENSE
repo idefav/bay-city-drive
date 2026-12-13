@@ -1,0 +1,101 @@
+《湾城疾驰 · Bay City Drive》非商业个人研究许可协议
+Bay City Drive — Non-Commercial Personal Research License
+
+Copyright (c) 2026 idefav. All Rights Reserved.
+
+================================================================================
+中文条款（具有同等法律效力）
+================================================================================
+
+本仓库及配套 GitHub Pages 站点中发布的《湾城疾驰 · Bay City Drive》浏览器游戏构建包、
+自制 3D 资产、光追数据结构、离线烘焙贴图、交互式门户界面、截图与文档（以下统称「本作品」），
+除下方明确列出的第三方开源组件与 CC0 公共领域素材外，全部版权及相关权利均归 idefav 所有。
+
+一、允许的使用范围（仅限个人研究）
+在完整保留本许可协议与 NOTICE.txt 声明的前提下，版权人仅授予个人用户一项有限的、
+非独占的、不可转让、不可再授权且可随时撤销的许可，仅限用于以下非商业个人用途：
+  1. 通过官方 GitHub Pages 在线访问与试玩体验；
+  2. 下载本仓库发布文件并在个人设备本地浏览器中运行；
+  3. 个人出于学习、学术交流、图形学与 WebGL/光追技术研究目的进行观察与评测。
+
+二、明确禁止的行为（严禁商用与未授权分发）
+未经版权人 idefav 事先书面明确授权，任何个人、团队、企业或机构均严禁从事以下行为：
+  1. 【禁止商业使用】将本作品的全部或任何部分用于任何直接或间接的商业目的，包括但不限于：
+     售卖、付费下载、会员收费、广告变现、引流推广、商业演示、外包交付、游戏平台/小游戏上架、
+     线下展陈收费，或作为付费课程、训练营与商业培训素材；
+  2. 【禁止二次分发与镜像托管】将本作品重新打包、镜像部署、上传至第三方网站/网盘/应用商店，
+     或向公众提供替代下载与托管服务；
+  3. 【禁止提取复用与未授权衍生】提取、反编译或挪用本作品中的定制 3D 车辆模型、场景模型、
+     光追 BVH 数据、烘焙光照贴图、语音合成成品及前端界面用于其他项目，或公开发布修改后的衍生版本；
+  4. 【禁止移除声明】删除、遮挡、篡改本 LICENSE、NOTICE.txt 或网页中的版权与非商用声明。
+
+三、第三方开源组件与 CC0 素材例外
+本作品随包分发的部分开源软件库与 CC0 公共领域贴图仍受其各自原许可协议约束，不受本协议限制性条款的额外制约，
+完整许可文本与出处请查阅本仓库根目录及 play/ 目录下的 NOTICE.txt：
+  - Three.js r180 (MIT License)
+  - three-mesh-bvh (MIT License)
+  - Meshoptimizer / Meshopt Decoder (MIT License)
+  - Rapier 3D by Dimforge (Apache License 2.0)
+  - Basis Universal by Binomial (Apache License 2.0)
+  - Poly Haven 天空盒与表面贴图 (CC0 1.0 Public Domain)
+  - 中文离线导航提示音由本地 Piper (zh_CN-chaowen-medium，数据集 CC0 / 仓库 MIT) 预生成音频成品
+
+四、商标与非官方免责声明
+本作品为独立制作的个人技术演示与研究项目，未获得小米集团（Xiaomi / SU7 Ultra / YU7 Pro）、
+宝马集团（BMW / M4 Competition M xDrive）或 Rockstar Games / Take-Two Interactive（GTA）
+的任何官方授权、合作、赞助或商业背书。所有提及的品牌名称、车型标识、商标与视觉致敬均归各自权利人所有。
+如相关权利人认为本作品存在任何权益顾虑，请联系版权人及时处理。
+
+五、免责与责任限制
+本作品按「现状（AS IS）」提供，不附带任何明示或暗示的担保（包括但不限于适销性、特定用途适用性及不侵权担保）。
+在适用法律允许的最大范围内，版权人不对因使用或无法使用本作品而产生的任何直接、间接、附带或衍生损害承担责任。
+
+六、许可终止
+若您违反本协议任何条款，您依据本协议获得的全部使用许可将自动立即终止，且您必须立即停止使用并销毁所有已获取的副本。
+
+================================================================================
+ENGLISH TERMS
+================================================================================
+
+All rights in the browser release package, custom 3D models, ray-tracing BVH
+datasets, baked lighting assets, interactive portal UI, screenshots, and
+documentation of "Bay City Drive" (collectively, the "Work"), excluding the
+third-party open-source libraries and CC0 assets listed in NOTICE.txt, are
+owned exclusively by idefav.
+
+1. PERMITTED USE (PERSONAL RESEARCH ONLY)
+Subject to full retention of this LICENSE and NOTICE.txt, the copyright holder
+grants individual users a limited, non-exclusive, non-transferable,
+non-sublicensable, revocable license solely to:
+  (a) access and experience the Work online via the official GitHub Pages site;
+  (b) download and run the browser release locally on personal devices for
+      personal, non-commercial study, evaluation, and technical research.
+
+2. PROHIBITED USES (STRICTLY NO COMMERCIAL USE OR REDISTRIBUTION)
+Without prior explicit written consent from idefav, you may NOT:
+  (a) use any part of the Work for any commercial or revenue-generating purpose,
+      including sales, paid access, ad monetization, commercial demos, client
+      deliverables, app store publishing, or paid courses/training;
+  (b) redistribute, mirror, re-host, re-package, or publish copies or modified
+      derivatives of the Work to any third-party platform or public network;
+  (c) extract or reuse custom 3D vehicle/city models, baked lightmaps, BVH
+      assets, or UI assets in other projects;
+  (d) remove, obscure, or alter any copyright, license, or disclaimer notices.
+
+3. THIRD-PARTY OPEN-SOURCE & CC0 COMPONENTS
+Bundled third-party open-source libraries (MIT / Apache-2.0) and Poly Haven CC0
+textures remain governed by their respective licenses. Full texts and links are
+provided in NOTICE.txt.
+
+4. TRADEMARKS & UNOFFICIAL DISCLAIMER
+This Work is an independent personal research and technology demonstration. It
+is NOT affiliated with, endorsed by, sponsored by, or officially licensed by
+Xiaomi Corporation (SU7 Ultra, YU7 Pro), BMW AG (BMW M4 Competition), or
+Rockstar Games / Take-Two Interactive (GTA). All trademarks belong to their
+respective owners.
+
+5. NO WARRANTY & TERMINATION
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+OTHER LIABILITY ARISING FROM THE WORK. Any breach of these terms automatically
+terminates your license, and you must immediately cease use and delete copies.

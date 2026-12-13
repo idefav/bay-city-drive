@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  湾城疾驰 · Bay City Drive (Web Release Build)
+  Copyright (c) 2026 idefav. All Rights Reserved.
+  NON-COMMERCIAL PERSONAL RESEARCH ONLY. Commercial use and redistribution are strictly prohibited.
+  See ../LICENSE and ./NOTICE.txt for full terms and third-party attributions.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0f16" />
+    <meta name="copyright" content="Copyright (c) 2026 idefav. Non-Commercial Personal Research Only." />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%2309090a'/%3E%3Cpath d='M2 36L17 10h10L12 36zm15 0L32 10h12L29 36z' fill='%23ffd526'/%3E%3C/svg%3E"
+    />
+    <title>湾城疾驰 · BAY CITY DRIVE</title>
+    <script type="module" crossorigin src="./assets/game-BJgmzUDM.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-TbUKJhyT.js">
+    <link rel="modulepreload" crossorigin href="./assets/registry-DtvGD1x4.js">
+    <link rel="modulepreload" crossorigin href="./assets/physics-CKC5f6tm.js">
+    <link rel="stylesheet" crossorigin href="./assets/game-B0uku3gF.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="map-status" role="status" hidden></div>
+    <div id="contact-fade" aria-hidden="true">礼让行人及骑行者　·　正在安全复位</div>
+    <main id="screen"></main>
+    <aside id="photo-tools" hidden>
+      <strong id="photo-label"></strong>
+      <span>拖动环视　滚轮变距　Q / E 换车　Z / X 变焦　H 隐藏　V 返回驾驶</span>
+    </aside>
+    <section id="hud" hidden>
+      <div id="race-info"></div>
+      <div id="target"></div>
+      <div id="message"></div>
+      <div class="radar">
+        <canvas id="map" width="528" height="396"></canvas> <strong id="street"></strong>
+      </div>
+      <div id="hints"><kbd>C</kbd> 视角　<kbd>V</kbd> 定格　 <kbd>R</kbd> 复位　 <kbd>Esc</kbd> 暂停</div>
+      <div class="speed">
+        <div><span id="gear">D</span><em id="number">000</em><small>KM/H</small></div>
+        <div id="tach" hidden><i id="tach-fill"></i></div>
+        <div id="rpm" hidden></div>
+        <div class="power"><i></i></div>
+        <footer><span id="hud-vehicle">XIAOMI SU7 Ultra</span> <span id="assist">TCS　ABS</span></footer>
+      </div>
+      <div id="countdown"></div>
+    </section>
+    <section id="loading">
+      <div class="brand"><i></i><i></i><i></i> BAY CITY DRIVE</div>
+      <h1>湾城疾驰</h1>
+      <progress value="0" max="1"></progress>
+      <p>正在加载临湾市</p>
+    </section>
+  </body>
+</html>

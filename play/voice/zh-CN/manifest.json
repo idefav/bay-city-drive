@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "language": "zh-CN",
+  "engine": "Piper 1.5+",
+  "voice": "zh_CN-chaowen-medium",
+  "sampleRate": 22050,
+  "clips": {
+    "navigation-ready": {
+      "file": "navigation-ready.wav",
+      "text": "导航已开始",
+      "duration": 1.602
+    },
+    "turn-left": {
+      "file": "turn-left.wav",
+      "text": "前方左转",
+      "duration": 1.405
+    },
+    "turn-right": {
+      "file": "turn-right.wav",
+      "text": "前方右转",
+      "duration": 1.382
+    },
+    "keep-straight": {
+      "file": "keep-straight.wav",
+      "text": "保持直行",
+      "duration": 1.382
+    },
+    "destination-arrived": {
+      "file": "destination-arrived.wav",
+      "text": "已到达目的地",
+      "duration": 1.602
+    },
+    "race-ready": {
+      "file": "race-ready.wav",
+      "text": "比赛即将开始",
+      "duration": 1.881
+    },
+    "countdown-three": {
+      "file": "countdown-three.wav",
+      "text": "三",
+      "duration": 0.534
+    },
+    "countdown-two": {
+      "file": "countdown-two.wav",
+      "text": "二",
+      "duration": 0.65
+    },
+    "countdown-one": {
+      "file": "countdown-one.wav",
+      "text": "一",
+      "duration": 0.58
+    },
+    "race-go": {
+      "file": "race-go.wav",
+      "text": "出发",
+      "duration": 0.906
+    },
+    "checkpoint-missed": {
+      "file": "checkpoint-missed.wav",
+      "text": "遗漏检查点，请返回",
+      "duration": 2.728
+    },
+    "race-wrong-way": {
+      "file": "race-wrong-way.wav",
+      "text": "方向错误，请掉头",
+      "duration": 2.519
+    },
+    "final-lap": {
+      "file": "final-lap.wav",
+      "text": "最后一圈",
+      "duration": 1.265
+    },
+    "race-finished": {
+      "file": "race-finished.wav",
+      "text": "比赛完成",
+      "duration": 1.358
+    },
+    "new-best": {
+      "file": "new-best.wav",
+      "text": "刷新最佳成绩",
+      "duration": 2.101
+    },
+    "traffic-red-light": {
+      "file": "traffic-red-light.wav",
+      "text": "请注意，刚才闯红灯了",
+      "duration": 2.902
+    },
+    "traffic-wrong-way": {
+      "file": "traffic-wrong-way.wav",
+      "text": "当前正在逆向行驶",
+      "duration": 2.368
+    },
+    "traffic-speeding": {
+      "file": "traffic-speeding.wav",
+      "text": "当前车速已超过限速",
+      "duration": 2.601
+    },
+    "traffic-lane-direction": {
+      "file": "traffic-lane-direction.wav",
+      "text": "请按导向车道行驶",
+      "duration": 2.264
+    },
+    "controller-disconnected": {
+      "file": "controller-disconnected.wav",
+      "text": "手柄连接已断开",
+      "duration": 1.997
+    },
+    "controller-reconnected": {
+      "file": "controller-reconnected.wav",
+      "text": "手柄已重新连接",
+      "duration": 2.055
+    },
+    "weather-rain": {
+      "file": "weather-rain.wav",
+      "text": "开始降雨，请注意路面变化",
+      "duration": 3.007
+    },
+    "weather-wet-road": {
+      "file": "weather-wet-road.wav",
+      "text": "路面湿滑，请谨慎驾驶",
+      "duration": 2.879
+    },
+    "vehicle-launch-ready": {
+      "file": "vehicle-launch-ready.wav",
+      "text": "弹射起步已就绪",
+      "duration": 2.043
+    },
+    "vehicle-reset": {
+      "file": "vehicle-reset.wav",
+      "text": "车辆已复位到安全车道",
+      "duration": 2.74
+    },
+    "auto-on": {
+      "file": "auto-on.wav",
+      "text": "智能驾驶已开启",
+      "duration": 2.136
+    },
+    "auto-off": {
+      "file": "auto-off.wav",
+      "text": "智能驾驶已关闭",
+      "duration": 2.055
+    },
+    "auto-parking": {
+      "file": "auto-parking.wav",
+      "text": "正在自动泊车",
+      "duration": 1.776
+    },
+    "parked": {
+      "file": "parked.wav",
+      "text": "泊车完成",
+      "duration": 1.382
+    },
+    "reroute": {
+      "file": "reroute.wav",
+      "text": "正在重新规划路线",
+      "duration": 2.287
+    },
+    "curve": {
+      "file": "curve.wav",
+      "text": "前方连续弯道",
+      "duration": 1.672
+    },
+    "high-g": {
+      "file": "high-g.wav",
+      "text": "横向负荷较高，请稳住方向",
+      "duration": 3.309
+    },
+    "crosswind": {
+      "file": "crosswind.wav",
+      "text": "前方侧风较强",
+      "duration": 1.974
+    },
+    "ice": {
+      "file": "ice.wav",
+      "text": "前方路面结冰",
+      "duration": 1.718
+    },
+    "snow": {
+      "file": "snow.wav",
+      "text": "开始降雪，请注意路面变化",
+      "duration": 3.111
+    },
+    "fog": {
+      "file": "fog.wav",
+      "text": "前方有雾，请降低车速",
+      "duration": 2.902
+    },
+    "storm": {
+      "file": "storm.wav",
+      "text": "暴雨天气，请谨慎驾驶",
+      "duration": 2.902
+    },
+    "forecast": {
+      "file": "forecast.wav",
+      "text": "天气情况即将发生变化，请关注路况",
+      "duration": 4.238
+    },
+    "keep-left": {
+      "file": "keep-left.wav",
+      "text": "请保持左侧车道",
+      "duration": 2.032
+    },
+    "keep-right": {
+      "file": "keep-right.wav",
+      "text": "请保持右侧车道",
+      "duration": 1.985
+    },
+    "generic-warning": {
+      "file": "generic-warning.wav",
+      "text": "请注意前方路况",
+      "duration": 2.009
+    }
+  }
+}

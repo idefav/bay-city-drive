@@ -1,0 +1,838 @@
+[
+  {
+    "version": 1,
+    "id": "xiaomi-su7-ultra",
+    "brand": "Xiaomi",
+    "model": "SU7",
+    "trim": "Ultra",
+    "year": 2025,
+    "color": "闪电黄",
+    "powerPS": 1548,
+    "zeroTo100": 1.98,
+    "topSpeedKmh": 350,
+    "size": {
+      "length": 5.115,
+      "width": 1.97,
+      "height": 1.465,
+      "wheelbase": 3,
+      "clearance": 0.12
+    },
+    "rig": {
+      "bumpTravel": 0.022,
+      "body": "Coachwork",
+      "wheels": [
+        "WheelFL",
+        "WheelFR",
+        "WheelRL",
+        "WheelRR"
+      ],
+      "calipers": [
+        "CaliperFL",
+        "CaliperFR",
+        "CaliperRL",
+        "CaliperRR"
+      ],
+      "materials": {
+        "paint": "Lightning",
+        "glass": "Glass",
+        "screen": "Screen",
+        "optics": "OpticalGlass",
+        "projector": "Projector",
+        "lens": "Lens",
+        "drl": "DRL",
+        "tail": "Tail",
+        "fibre": "Fibre",
+        "reverse": "Reverse",
+        "indicatorLeft": "IndicatorLeft",
+        "indicatorRight": "IndicatorRight",
+        "wheel": "Wheel",
+        "alloy": "Alloy",
+        "carbon": "Carbon",
+        "edge": "LensEdge"
+      }
+    },
+    "paint": {
+      "color": "#ffcc04",
+      "roughness": 0.255,
+      "metalness": 0.275,
+      "clearcoat": 0.68
+    },
+    "lights": {
+      "position": [
+        0.72,
+        0.72,
+        -2.41
+      ],
+      "beam": 260,
+      "drl": 1.72,
+      "projector": 3.8,
+      "tail": 0.75,
+      "brake": 3.6,
+      "fibre": 0.29,
+      "fibreBrake": 0.65,
+      "reverse": 4.25,
+      "indicator": 4.6
+    },
+    "camera": {
+      "front": {
+        "eye": [
+          2.81,
+          1.44,
+          -4.86
+        ],
+        "target": [
+          0.697,
+          0.62,
+          -2.29
+        ],
+        "fov": 7.7
+      },
+      "back": {
+        "eye": [
+          -2.82,
+          1.38,
+          5.62
+        ],
+        "target": [
+          -0.61,
+          0.768,
+          2.394
+        ],
+        "fov": 9.2
+      },
+      "rear": {
+        "eye": [
+          0,
+          1.25,
+          8
+        ],
+        "target": [
+          0,
+          0.73,
+          2.42
+        ],
+        "fov": 21
+      },
+      "hood": [
+        0,
+        1.267,
+        -0.739
+      ],
+      "near": 7.14,
+      "far": 10.45,
+      "pivot": 1.19
+    },
+    "audio": {
+      "kind": "electric",
+      "idleRpm": 800,
+      "redlineRpm": 22000,
+      "baseHz": 54,
+      "exhaustGain": 0.05,
+      "turboGain": 0.08
+    },
+    "physics": {
+      "mass": 2280,
+      "centerOfMass": 0.44,
+      "wheels": [
+        {
+          "key": "FL",
+          "x": -0.82,
+          "y": 0.365,
+          "z": -1.5,
+          "radius": 0.365,
+          "width": 0.275,
+          "steering": true,
+          "driven": true,
+          "handbrake": false
+        },
+        {
+          "key": "FR",
+          "x": 0.82,
+          "y": 0.365,
+          "z": -1.5,
+          "radius": 0.365,
+          "width": 0.275,
+          "steering": true,
+          "driven": true,
+          "handbrake": false
+        },
+        {
+          "key": "RL",
+          "x": -0.82,
+          "y": 0.365,
+          "z": 1.5,
+          "radius": 0.365,
+          "width": 0.275,
+          "steering": false,
+          "driven": true,
+          "handbrake": true
+        },
+        {
+          "key": "RR",
+          "x": 0.82,
+          "y": 0.365,
+          "z": 1.5,
+          "radius": 0.365,
+          "width": 0.275,
+          "steering": false,
+          "driven": true,
+          "handbrake": true
+        }
+      ],
+      "bodyCollider": [
+        1.886,
+        0.55,
+        4.8
+      ],
+      "roofCollider": [
+        1.51,
+        0.53,
+        2.63,
+        0.59,
+        0.12
+      ],
+      "suspension": {
+        "restLength": 0.33,
+        "connectionY": 0.195,
+        "stiffness": 42,
+        "compression": 5.4,
+        "relaxation": 6.8,
+        "maxTravel": 0.16,
+        "maxForce": 42000
+      },
+      "grip": {
+        "slip": 2.25,
+        "frontSideStiffness": 0.96,
+        "rearSideStiffness": 1,
+        "handbrakeSlip": 0.62,
+        "handbrakeSideStiffness": 0.14,
+        "frictionCircle": 1.58
+      },
+      "steering": {
+        "maximumAngle": 0.595,
+        "assistedSpeedFactor": 0.0108,
+        "rawSpeedFactor": 0.007,
+        "yawGain": 3,
+        "yawLimit": 1.25,
+        "stabilityMoment": 272
+      },
+      "brakes": {
+        "front": 4.3,
+        "rear": 2.64,
+        "handbrake": 380
+      },
+      "aero": {
+        "drag": 0.00021,
+        "downforce": 0.274
+      },
+      "drivetrain": {
+        "frontShare": 0.47,
+        "rearShare": 0.53
+      },
+      "controls": {
+        "digital": {
+          "gasRise": 8.5,
+          "gasFall": 13,
+          "brakeRise": 10.5,
+          "brakeFall": 12,
+          "trailRelease": 4.8
+        },
+        "analog": {
+          "gasRise": 34,
+          "gasFall": 42,
+          "brakeRise": 58,
+          "brakeFall": 38,
+          "trailRelease": 6.2
+        }
+      },
+      "powertrain": {
+        "kind": "electric",
+        "launchSeconds": 2.15,
+        "forwardAcceleration": 10.6,
+        "launchAcceleration": 14.3,
+        "reverseAcceleration": 4.5,
+        "constantPowerSpeed": 37,
+        "cutoffStart": 101.65,
+        "cutoffRange": 9,
+        "reductionRatio": 9.4,
+        "regeneration": 0.37,
+        "maxRpm": 22000
+      }
+    }
+  },
+  {
+    "version": 1,
+    "id": "bmw-m4-g82",
+    "brand": "BMW",
+    "model": "M4",
+    "trim": "Competition M xDrive",
+    "year": 2024,
+    "color": "曼岛绿",
+    "powerPS": 530,
+    "zeroTo100": 3.5,
+    "topSpeedKmh": 250,
+    "size": {
+      "length": 4.803,
+      "width": 1.887,
+      "height": 1.402,
+      "wheelbase": 2.857,
+      "clearance": 0.121
+    },
+    "rig": {
+      "bumpTravel": 0.022,
+      "body": "Coachwork",
+      "wheels": [
+        "WheelFL",
+        "WheelFR",
+        "WheelRL",
+        "WheelRR"
+      ],
+      "calipers": [
+        "CaliperFL",
+        "CaliperFR",
+        "CaliperRL",
+        "CaliperRR"
+      ],
+      "materials": {
+        "paint": "IsleOfMan",
+        "glass": "Glass",
+        "screen": "Screen",
+        "optics": "OpticalGlass",
+        "projector": "Projector",
+        "lens": "Lens",
+        "drl": "DRL",
+        "tail": "Tail",
+        "fibre": "Fibre",
+        "reverse": "Reverse",
+        "indicatorLeft": "IndicatorLeft",
+        "indicatorRight": "IndicatorRight",
+        "wheel": "Wheel",
+        "alloy": "Alloy",
+        "carbon": "Carbon"
+      }
+    },
+    "paint": {
+      "color": "#046557",
+      "roughness": 0.204,
+      "metalness": 0.565,
+      "clearcoat": 0.85
+    },
+    "lights": {
+      "position": [
+        0.637,
+        0.653,
+        -2.23
+      ],
+      "beam": 260,
+      "drl": 1.72,
+      "projector": 3.8,
+      "tail": 0.23,
+      "brake": 3.6,
+      "fibre": 1.35,
+      "fibreBrake": 2.7,
+      "reverse": 4.25,
+      "indicator": 4.6
+    },
+    "camera": {
+      "front": {
+        "eye": [
+          2.48,
+          1.32,
+          -5.35
+        ],
+        "target": [
+          0.64,
+          0.645,
+          -2.17
+        ],
+        "fov": 9.2
+      },
+      "back": {
+        "eye": [
+          -2.8,
+          1.49,
+          5.64
+        ],
+        "target": [
+          -0.614,
+          0.82,
+          2.39
+        ],
+        "fov": 10.5
+      },
+      "rear": {
+        "eye": [
+          0,
+          1.28,
+          8
+        ],
+        "target": [
+          0,
+          0.76,
+          2.32
+        ],
+        "fov": 21
+      },
+      "hood": [
+        0,
+        1.23,
+        -0.83
+      ],
+      "near": 6.96,
+      "far": 10.2,
+      "pivot": 1.16
+    },
+    "audio": {
+      "kind": "combustion",
+      "idleRpm": 850,
+      "redlineRpm": 7200,
+      "baseHz": 46,
+      "cylinders": 6,
+      "exhaustGain": 0.72,
+      "turboGain": 0.28
+    },
+    "physics": {
+      "mass": 1850,
+      "centerOfMass": 0.43,
+      "wheels": [
+        {
+          "key": "FL",
+          "x": -0.8085,
+          "y": 0.33755,
+          "z": -1.4285,
+          "radius": 0.33755,
+          "width": 0.275,
+          "steering": true,
+          "driven": true,
+          "handbrake": false
+        },
+        {
+          "key": "FR",
+          "x": 0.8085,
+          "y": 0.33755,
+          "z": -1.4285,
+          "radius": 0.33755,
+          "width": 0.275,
+          "steering": true,
+          "driven": true,
+          "handbrake": false
+        },
+        {
+          "key": "RL",
+          "x": -0.8025,
+          "y": 0.3395,
+          "z": 1.4285,
+          "radius": 0.3395,
+          "width": 0.285,
+          "steering": false,
+          "driven": true,
+          "handbrake": true
+        },
+        {
+          "key": "RR",
+          "x": 0.8025,
+          "y": 0.3395,
+          "z": 1.4285,
+          "radius": 0.3395,
+          "width": 0.285,
+          "steering": false,
+          "driven": true,
+          "handbrake": true
+        }
+      ],
+      "bodyCollider": [
+        1.81,
+        0.52,
+        4.5
+      ],
+      "roofCollider": [
+        1.45,
+        0.5,
+        2.35,
+        0.56,
+        0.08
+      ],
+      "suspension": {
+        "restLength": 0.31,
+        "connectionY": 0.17,
+        "stiffness": 47,
+        "compression": 5.8,
+        "relaxation": 7.2,
+        "maxTravel": 0.14,
+        "maxForce": 40000
+      },
+      "grip": {
+        "slip": 2.18,
+        "frontSideStiffness": 0.97,
+        "rearSideStiffness": 0.98,
+        "handbrakeSlip": 0.6,
+        "handbrakeSideStiffness": 0.13,
+        "frictionCircle": 1.56
+      },
+      "steering": {
+        "maximumAngle": 0.61,
+        "assistedSpeedFactor": 0.0116,
+        "rawSpeedFactor": 0.0075,
+        "yawGain": 2.857,
+        "yawLimit": 1.3,
+        "stabilityMoment": 245
+      },
+      "brakes": {
+        "front": 4.45,
+        "rear": 2.72,
+        "handbrake": 350
+      },
+      "aero": {
+        "drag": 0.000244,
+        "downforce": 0.19
+      },
+      "drivetrain": {
+        "frontShare": 0.28,
+        "rearShare": 0.72
+      },
+      "controls": {
+        "digital": {
+          "gasRise": 7.2,
+          "gasFall": 11.5,
+          "brakeRise": 9.4,
+          "brakeFall": 10.5,
+          "trailRelease": 4.2
+        },
+        "analog": {
+          "gasRise": 29,
+          "gasFall": 36,
+          "brakeRise": 52,
+          "brakeFall": 33,
+          "trailRelease": 5.5
+        }
+      },
+      "powertrain": {
+        "kind": "combustion",
+        "idleRpm": 850,
+        "redlineRpm": 7200,
+        "peakPowerRpm": 6250,
+        "torqueCurve": [
+          [
+            850,
+            250
+          ],
+          [
+            1500,
+            440
+          ],
+          [
+            2750,
+            650
+          ],
+          [
+            5730,
+            650
+          ],
+          [
+            6250,
+            596
+          ],
+          [
+            7000,
+            505
+          ],
+          [
+            7200,
+            0
+          ]
+        ],
+        "gearRatios": [
+          5,
+          3.2,
+          2.143,
+          1.72,
+          1.313,
+          1,
+          0.823,
+          0.64
+        ],
+        "reverseRatio": 3.478,
+        "finalDrive": 3.154,
+        "efficiency": 0.84,
+        "shiftUpRpm": 6900,
+        "shiftDownRpm": 2300,
+        "shiftSeconds": 0.115,
+        "launchRpm": 3200,
+        "launchTorqueMultiplier": 0.67,
+        "highSpeedForceScale": 1,
+        "highSpeedForceStart": 30,
+        "speedLimiter": 69.44444444444444,
+        "engineBraking": 0.19
+      }
+    }
+  },
+  {
+    "version": 1,
+    "id": "xiaomi-yu7-pro",
+    "brand": "Xiaomi",
+    "model": "YU7",
+    "trim": "Pro",
+    "year": 2025,
+    "color": "钛金属",
+    "powerPS": 496,
+    "zeroTo100": 4.27,
+    "topSpeedKmh": 240,
+    "size": {
+      "length": 4.999,
+      "width": 1.996,
+      "height": 1.6,
+      "wheelbase": 3,
+      "clearance": 0.177
+    },
+    "rig": {
+      "body": "Coachwork",
+      "bumpTravel": 0.031,
+      "wheels": [
+        "WheelFL",
+        "WheelFR",
+        "WheelRL",
+        "WheelRR"
+      ],
+      "calipers": [
+        "CaliperFL",
+        "CaliperFR",
+        "CaliperRL",
+        "CaliperRR"
+      ],
+      "materials": {
+        "paint": "Titanium",
+        "glass": "Glass",
+        "screen": "Screen",
+        "optics": "OpticalGlass",
+        "projector": "Projector",
+        "lens": "Lens",
+        "drl": "DRL",
+        "tail": "Tail",
+        "fibre": "Fibre",
+        "reverse": "Reverse",
+        "indicatorLeft": "IndicatorLeft",
+        "indicatorRight": "IndicatorRight",
+        "wheel": "Wheel",
+        "alloy": "Alloy",
+        "carbon": "Carbon",
+        "edge": "LensEdge"
+      }
+    },
+    "paint": {
+      "color": "#b7b8ba",
+      "roughness": 0.26,
+      "metalness": 0.48,
+      "clearcoat": 0.84
+    },
+    "lights": {
+      "position": [
+        0.71,
+        0.763,
+        -2.33
+      ],
+      "beam": 248,
+      "drl": 1.62,
+      "projector": 3.6,
+      "tail": 0.72,
+      "brake": 3.45,
+      "fibre": 0.35,
+      "fibreBrake": 0.67,
+      "reverse": 4.1,
+      "indicator": 4.5
+    },
+    "camera": {
+      "front": {
+        "eye": [
+          2.77,
+          1.46,
+          -4.98
+        ],
+        "target": [
+          0.685,
+          0.748,
+          -2.315
+        ],
+        "fov": 8.85
+      },
+      "back": {
+        "eye": [
+          -2.73,
+          1.53,
+          5.52
+        ],
+        "target": [
+          -0.633,
+          0.923,
+          2.429
+        ],
+        "fov": 9.9
+      },
+      "rear": {
+        "eye": [
+          0,
+          1.42,
+          8.05
+        ],
+        "target": [
+          0,
+          0.83,
+          2.42
+        ],
+        "fov": 21.5
+      },
+      "hood": [
+        0,
+        1.406,
+        -0.758
+      ],
+      "near": 7.42,
+      "far": 10.78,
+      "pivot": 1.32
+    },
+    "audio": {
+      "kind": "electric",
+      "idleRpm": 720,
+      "redlineRpm": 22000,
+      "baseHz": 48,
+      "exhaustGain": 0.04,
+      "turboGain": 0.065
+    },
+    "physics": {
+      "mass": 2425,
+      "centerOfMass": 0.52,
+      "wheels": [
+        {
+          "key": "FL",
+          "x": -0.847,
+          "y": 0.3765,
+          "z": -1.5,
+          "radius": 0.3765,
+          "width": 0.245,
+          "steering": true,
+          "driven": true,
+          "handbrake": false
+        },
+        {
+          "key": "FR",
+          "x": 0.847,
+          "y": 0.3765,
+          "z": -1.5,
+          "radius": 0.3765,
+          "width": 0.245,
+          "steering": true,
+          "driven": true,
+          "handbrake": false
+        },
+        {
+          "key": "RL",
+          "x": -0.85,
+          "y": 0.3765,
+          "z": 1.5,
+          "radius": 0.3765,
+          "width": 0.245,
+          "steering": false,
+          "driven": true,
+          "handbrake": true
+        },
+        {
+          "key": "RR",
+          "x": 0.85,
+          "y": 0.3765,
+          "z": 1.5,
+          "radius": 0.3765,
+          "width": 0.245,
+          "steering": false,
+          "driven": true,
+          "handbrake": true
+        }
+      ],
+      "bodyCollider": [
+        1.92,
+        0.67,
+        4.76
+      ],
+      "roofCollider": [
+        1.56,
+        0.61,
+        2.79,
+        0.65,
+        0.195
+      ],
+      "suspension": {
+        "restLength": 0.348,
+        "connectionY": 0.14,
+        "stiffness": 38,
+        "compression": 5.15,
+        "relaxation": 6.45,
+        "maxTravel": 0.183,
+        "maxForce": 44500,
+        "rear": {
+          "stiffness": 39.5,
+          "connectionY": 0.143
+        }
+      },
+      "grip": {
+        "slip": 2.08,
+        "frontSideStiffness": 0.945,
+        "rearSideStiffness": 0.99,
+        "handbrakeSlip": 0.6,
+        "handbrakeSideStiffness": 0.15,
+        "frictionCircle": 1.31
+      },
+      "steering": {
+        "maximumAngle": 0.554,
+        "assistedSpeedFactor": 0.011,
+        "rawSpeedFactor": 0.0075,
+        "yawGain": 2.85,
+        "yawLimit": 1.14,
+        "stabilityMoment": 297,
+        "response": 6.7,
+        "returnRate": 11.7
+      },
+      "brakes": {
+        "front": 4.18,
+        "rear": 2.61,
+        "handbrake": 375,
+        "abs": true
+      },
+      "aero": {
+        "dragCoefficient": 0.245,
+        "frontalArea": 2.69,
+        "downforce": 0.12
+      },
+      "drivetrain": {
+        "frontShare": 0.3562,
+        "rearShare": 0.6438
+      },
+      "controls": {
+        "digital": {
+          "gasRise": 7.6,
+          "gasFall": 12.5,
+          "brakeRise": 10,
+          "brakeFall": 12,
+          "trailRelease": 4.5
+        },
+        "analog": {
+          "gasRise": 33,
+          "gasFall": 41,
+          "brakeRise": 55,
+          "brakeFall": 36,
+          "trailRelease": 6.1
+        }
+      },
+      "powertrain": {
+        "kind": "electric",
+        "launchSeconds": 4.6,
+        "forwardAcceleration": 6.18,
+        "launchAcceleration": 6.83,
+        "reverseAcceleration": 3.8,
+        "constantPowerSpeed": 21.14,
+        "cutoffStart": 69.29,
+        "cutoffRange": 6.6,
+        "reductionRatio": 10.8,
+        "regeneration": 0.38,
+        "maxRpm": 22000
+      }
+    }
+  }
+]
