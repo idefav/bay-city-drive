@@ -1,7 +1,9 @@
 # 湾城疾驰 · BAY CITY DRIVE
 
 <p align="center">
-  <img src="media/hero-home.jpg" alt="湾城疾驰 Bay City Drive 实机光追主菜单" width="100%" />
+  <a href="https://idefav.github.io/bay-city-drive/play/">
+    <img src="media/hero-home.jpg?v=9f1223f5" alt="湾城疾驰游戏主菜单，18:25 的跨湾大桥晚霞与闪电黄 SU7 Ultra" width="100%" />
+  </a>
 </p>
 
 <p align="center">
@@ -28,13 +30,25 @@
 
 ---
 
+## 2026 年 12 月 15 日更新
+
+[直接进入游戏](https://idefav.github.io/bay-city-drive/play/) 后，按任意键或点击进入主菜单。想拍一张海湾晚霞，可以先在「环境设置」选夏季、多云，把时间调到傍晚，再从滨海公园出发。火烧云和双彩虹都要等合适的天气才会出现。
+
+| 滨海公园 · 火烧云晚霞 | 海港之帆 · 太阳雨中的双彩虹 |
+| :---: | :---: |
+| ![从滨海公园望向晚霞下的跨湾大桥](media/city-bay.jpg?v=59f91b77) | ![太阳雨中海港之帆背后的双彩虹](media/city-rainbow.jpg?v=d6744bfa) |
+
+- **昼夜与天气**　默认每 24 分钟走完游戏中的一天。主菜单和车库里的光线会随时间变化，天气图标会跟着天空切换。按 `K` 快切时段，也可以固定当前时刻。
+- **街景与灯光**　沿金融街观察玻璃幕墙和湿路倒影，再开上跨湾大桥看桥面灯光。进入「我的车库」可在雨雪中切换三款车，按 `L` 对比车灯开关。
+- **座舱音效**　新增按键、拨片和旋钮声。进入「游戏设置 → 声音」拖动音量即可试听，返回可撤销调整。
+
 ## 在线体验（GitHub Pages）
 
 | 入口 | 地址 | 说明 |
 | --- | --- | --- |
 | **GTA 互动式总控门户** | **[https://idefav.github.io/bay-city-drive/](https://idefav.github.io/bay-city-drive/)** | GTA V/VI 风格暂停菜单 + **内置可 WASD 漂移巡航的临湾市真实路网战术地图**（通缉星级、地标简报）+ 三车库档案 + 四气候实时光追分屏对比 + 键位测试 |
 | **3D 实时光追正式版** | **[https://idefav.github.io/bay-city-drive/play/](https://idefav.github.io/bay-city-drive/play/)** | 完整 3D 开放世界驾驶、实时光追、四季动态天气、自动驾驶导航、竞速赛事与 128 SPP 摄影模式 |
-| **湾城 3D 建模库** | **[https://idefav.github.io/bay-city-drive/play/library.html](https://idefav.github.io/bay-city-drive/play/library.html)** | 交互式检视临湾市可复用 3D 场景资产、LOD 层级、季节植被风动、灯具材质与碰撞框 |
+| **湾城 3D 建模库** | **[https://idefav.github.io/bay-city-drive/play/library.html](https://idefav.github.io/bay-city-drive/play/library.html)** | 浏览 20 个独立模型、25 个组合件、3 辆车和 26 项程序素材，检查 LOD、材质与碰撞框 |
 
 > [!TIP]
 > 桌面端 Chrome / Edge 访问上方 GitHub Pages 链接时，可直接点击地址栏右侧的 **「安装应用（PWA）」** 图标，将《湾城疾驰》作为独立桌面窗口应用运行。
@@ -45,11 +59,11 @@
 
 ### 1. 浏览器内 WebGL 2 实时光线追踪
 - **GPU BVH 场景遍历**：无需 WebGPU，基于 WebGL 2 着色器实时查询预打包三维场景与车身 BVH 数据，结合 Cycles 离线烘焙的 KTX2 间接光照与 AgX 色调映射，兼顾光追倒影/阴影质感与流畅帧率。
-- **湿路反射与 128 SPP 渐进摄影**：在「游戏设置 → 光线追踪」可切换「自动 · 流畅优先」或「画质优先」；驾驶中按 `V` 进入摄影模式定格静止后，渐进光追将自动累积至 **128 次采样**。
+- **湿路反射与 128 SPP 渐进摄影**　在「游戏设置 → 光线追踪」开启光追和渐进摄影。驾驶中按 `V` 定格，再保持镜头静止，画面会逐步累积至 **128 次采样**。在[互动首页](https://idefav.github.io/bay-city-drive/)选「实时光追」，拖动分界线即可比较同机位下的晴天、阴天、暴雨与冬雪。
 
 | 暴雨湿路实时光追 | 摄影模式 128 SPP 定格 |
 | :---: | :---: |
-| ![暴雨湿路实时光追](media/rt-storm-full.jpg) | ![摄影模式 128 SPP 定格](media/photo-mode.jpg) |
+| ![暴雨湿路实时光追](media/rt-storm-full.jpg?v=caaf2aeb) | ![摄影模式 128 SPP 定格](media/photo-mode.jpg?v=43f33fd5) |
 
 ### 2. 三款精修实车与差异化物理标定
 所有车型均按真实长宽高、轴距与轮距标定，配备独立 Rapier3D 悬挂、抓地力摩擦圆、灯光组（日行灯/近光/尾灯/制动/倒车/转向灯）及 Web Audio 实时合成声浪。
@@ -62,7 +76,7 @@
 
 | Xiaomi SU7 Ultra | BMW M4 Competition | Xiaomi YU7 Pro |
 | :---: | :---: | :---: |
-| ![SU7 Ultra 车库](media/su7-garage.jpg) | ![BMW M4 车库](media/m4-garage.jpg) | ![YU7 Pro 车库](media/yu7-garage.jpg) |
+| ![SU7 Ultra 车库](media/su7-garage.jpg?v=f852af96) | ![BMW M4 车库](media/m4-garage.jpg?v=1b106287) | ![YU7 Pro 车库](media/yu7-garage.jpg?v=12bbbce1) |
 
 ### 3. 开放世界「临湾市」· 动态气候 · 智驾与赛事
 - **立体路网与地标**：横跨 2 km × 2 km 临湾市，串联 **跨湾大桥**、**海底隧道**、**云港高架**、**金融中心**、**湾城商街**、**南湾花园**、**滨海公园**、**湾城之门**、**海浪艺术中心** 与 **海港之帆**。
@@ -70,9 +84,11 @@
 - **导航、智驾与离线中文语音**：按 `M` 打开地图设定目的地，按 `P` 启动自动驾驶与终点泊车，随时操作方向或油门/制动即可无感接管；内置 41 条本地离线普通话语音导航与路况播报。
 - **双赛事模式**：**滨海冲刺（BAY SPRINT）** 单人计时赛与 **湾城环赛（CITY CIRCUIT）** 五对手两圈封路赛，支持「正式计时 · 干地」与「天气体验 · 动态」双榜单独立存档（IndexedDB）。
 
-| 冬季降雪与轮迹 | 湾城环赛发车格 |
+| 冬季降雪 · 湾城商街 | 湾城环赛 · 六车发车格 |
 | :---: | :---: |
-| ![冬季降雪](media/rt-snow-full.jpg) | ![湾城环赛发车格](media/yu7-grid.jpg) |
+| ![冬季湾城商街积雪](media/rt-snow-full.jpg?v=0e58d3fe) | ![湾城环赛发车倒计时](media/yu7-grid.jpg?v=84660dc1) |
+| **跨湾大桥 · 雪中驾驶** | **滨海冲刺 · 计时赛** |
+| ![驾驶钛金属色 YU7 Pro 穿越雪中的跨湾大桥](media/winter-drive.jpg?v=e9750555) | ![YU7 Pro 在跨湾大桥参加滨海冲刺](media/yu7-sprint.jpg?v=3351d10d) |
 
 ---
 
@@ -89,6 +105,7 @@
 | 切换视角（近/远/引擎盖） | `C` | `Y`（`△`） |
 | 后视 / 自由环视 | `B` · 鼠标拖动 | 右摇杆按下 · 拨动 |
 | 世界地图 / 自动驾驶 | `M` · `P` | `View`（`Share`） |
+| 切换时段 / 车库灯光 | `K` · `L` | 车库按 `Y`（`△`）切换灯光 |
 | 四轮遥测 / 回放 | `T` · `N` | — |
 | 转向灯 / 双闪 / 鸣笛 | `Z` / `X` · `F` · 按住 `H` | — |
 | 摄影模式（128 SPP 光追） | `V`（进入后 `Q/E` 换车、`Z/X` 变焦、`H` 隐提示） | — |
@@ -141,6 +158,7 @@ bay-city-drive/
 │   ├── library.html         # 湾城 3D 建模库入口
 │   ├── NOTICE.txt           # 第三方开源组件许可原文
 │   ├── assets/              # WebGL2 bundle、Rapier3D WASM、车型 GLB、KTX2 光照、GPU BVH 光追分块
+│   ├── audio/               # 座舱音效、动力与环境声
 │   └── voice/zh-CN/         # 41 条离线普通话语音导航提示
 ├── LICENSE                  # 非商业个人研究版权协议（中英双语）
 ├── NOTICE.txt               # 汇总第三方开源许可与 CC0 素材声明
@@ -152,4 +170,4 @@ bay-city-drive/
 ## 版权与致谢
 
 - 原创游戏发布包、交互门户与文档版权归 **idefav (2026)** 所有，严格遵循 [LICENSE](LICENSE)（**禁止商用，仅限个人研究**）。
-- 鸣谢开源项目与公共领域资源：Three.js (MIT)、three-mesh-bvh (MIT)、Meshoptimizer (MIT)、Rapier 3D (Apache-2.0)、Basis Universal (Apache-2.0)、Poly Haven (CC0) 及 Piper Voices (`zh_CN-chaowen-medium`)，完整许可文本见 [NOTICE.txt](NOTICE.txt)。
+- 鸣谢 Three.js (MIT)、three-mesh-bvh (MIT)、Meshoptimizer (MIT)、Rapier 3D (Apache-2.0)、Basis Universal (Apache-2.0)、Poly Haven (CC0) 及 Piper Voices (`zh_CN-chaowen-medium`)。座舱音效使用了 IanStarGem、xdrav 和 bassmosphere 在 Freesound 上发布的 CC0 录音。素材来源与许可见 [NOTICE.txt](NOTICE.txt)。

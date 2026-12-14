@@ -10,6 +10,29 @@
   "theme_color": "#0a0f16",
   "lang": "zh-CN",
   "categories": ["games", "entertainment"],
+  "screenshots": [
+    {
+      "src": "./media/hero-home.jpg?v=9f1223f5",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "SU7 Ultra 与跨湾大桥晚霞"
+    },
+    {
+      "src": "./media/yu7-grid.jpg?v=84660dc1",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "湾城环赛六车发车格"
+    },
+    {
+      "src": "./media/winter-drive.jpg?v=e9750555",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "驾驶 YU7 Pro 穿越降雪中的跨湾大桥"
+    }
+  ],
   "icons": [
     {
       "src": "./site/icon.svg",

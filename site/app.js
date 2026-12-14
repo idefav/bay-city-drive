@@ -8,8 +8,8 @@ import {
   MISSIONS,
   RT_CLIMATES,
   VEHICLES,
-} from './data.js'
-import { LinwanMapGame } from './map-game.js'
+} from './data.js?v=20261215'
+import { LinwanMapGame } from './map-game.js?v=20261215'
 
 const TAB_ORDER = ['map', 'garage', 'rt', 'missions', 'controls', 'brief']
 const RADIO_LABELS = {
@@ -23,6 +23,9 @@ const RADIO_SHORT = {
   midnight: 'LO-FI',
 }
 const ICON_PATHS = {
+  cloudSun: 'M6 21a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.7-1A4.5 4.5 0 1 1 17 21ZM12 5.5a4.6 4.6 0 0 1 8 5M16 1v1M9.6 3.5l.9.9M22.4 3.5l-.9.9M22 8h1',
+  sun: 'M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  snow: 'M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.5 6.5l19 11M2.5 10.5l4-1-1-4M21.5 13.5l-4 1 1 4M2.5 17.5l19-11M2.5 13.5l4 1-1 4M21.5 10.5l-4-1 1-4',
   audio: 'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',
   mute: 'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',
   power: 'M14 1L4 14h7l-1 9 10-14h-7z',
@@ -126,6 +129,8 @@ function initLoadingCurtain() {
 /* ==================== 2. NATIVE HOME STARTUP SCREEN ==================== */
 function renderHomeVehicle() {
   const car = getVehicle()
+  $('.native-weather .clock').textContent = car.heroWeather.label
+  $('.native-weather .weather-icon path').setAttribute('d', ICON_PATHS[car.heroWeather.icon])
   document.querySelectorAll('.hero-bg').forEach((bg) => {
     bg.classList.toggle('is-active', bg.dataset.heroVehicle === car.id)
   })
@@ -607,6 +612,8 @@ function renderRtClimate(climateId) {
 
   $('#rt-before-img').src = climate.raster
   $('#rt-after-img').src = climate.full
+  $('#rt-before-img').alt = climate.label + '，标准光栅渲染'
+  $('#rt-after-img').alt = climate.label + '，实时光追渲染'
   $('#rt-climate-badge').textContent = climate.badge
   $('#rt-climate-title').textContent = climate.label
   $('#rt-climate-summary').textContent = climate.summary

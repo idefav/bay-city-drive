@@ -9,12 +9,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0a0f16" />
-    <meta name="description" content="湾城疾驰 Bay City Drive — WebGL 2 实时光线追踪 3D 城市驾驶游戏（原生启动界面与 GTA 互动总控台 · 仅限个人研究，禁止商用）" />
+    <meta name="description" content="在临湾市开上 SU7 Ultra、M4 或 YU7 Pro，穿过跨湾大桥，体验昼夜变换、动态雨雪与实时光追。仅限个人研究，禁止商用。" />
+    <meta property="og:title" content="湾城疾驰 · BAY CITY DRIVE" />
+    <meta property="og:description" content="在浏览器里探索临湾市。从滨海公园出发，追上一场跨湾大桥的晚霞。" />
+    <meta property="og:image" content="https://idefav.github.io/bay-city-drive/media/hero-home.jpg?v=9f1223f5" />
+    <meta property="og:image:alt" content="跨湾大桥晚霞下的 SU7 Ultra，湾城疾驰游戏主菜单" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="copyright" content="Copyright (c) 2026 idefav. Non-Commercial Personal Research Only." />
     <link rel="icon" type="image/svg+xml" href="./site/icon.svg" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="preload" as="image" href="./media/hero-su7-clean.jpg" />
-    <link rel="stylesheet" href="./site/style.css" />
+    <link rel="manifest" href="./manifest.webmanifest?v=20261215" />
+    <link rel="preload" as="image" href="./media/hero-su7-clean.jpg?v=1b1e1027" />
+    <link rel="stylesheet" href="./site/style.css?v=20261215" />
     <title>湾城疾驰 · BAY CITY DRIVE</title>
   </head>
   <body class="is-loading">
@@ -30,9 +35,9 @@
 
     <!-- Full-Bleed UI-Free 3D Render Backdrop (Crossfades on Q/E or Garage Selection) -->
     <div id="hero-stage" class="hero-stage" aria-hidden="true">
-      <div class="hero-bg is-active" data-hero-vehicle="xiaomi-su7-ultra" style="background-image:url('./media/hero-su7-clean.jpg')"></div>
-      <div class="hero-bg" data-hero-vehicle="bmw-m4-g82" style="background-image:url('./media/hero-m4-clean.jpg')"></div>
-      <div class="hero-bg" data-hero-vehicle="xiaomi-yu7-pro" style="background-image:url('./media/hero-yu7-clean.jpg')"></div>
+      <div class="hero-bg is-active" data-hero-vehicle="xiaomi-su7-ultra" style="background-image:url('./media/hero-su7-clean.jpg?v=1b1e1027')"></div>
+      <div class="hero-bg" data-hero-vehicle="bmw-m4-g82" style="background-image:url('./media/hero-m4-clean.jpg?v=d873a668')"></div>
+      <div class="hero-bg" data-hero-vehicle="xiaomi-yu7-pro" style="background-image:url('./media/hero-yu7-clean.jpg?v=05b1d209')"></div>
     </div>
 
     <!-- 1:1 Native Game Startup Screen -->
@@ -41,10 +46,10 @@
         <div class="brand"><i></i><i></i><i></i> BAY CITY DRIVE</div>
         <div class="native-weather">
           <span class="weather-group">
-            <svg class="icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+            <svg class="icon weather-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 21a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.7-1A4.5 4.5 0 1 1 17 21ZM12 5.5a4.6 4.6 0 0 1 8 5M16 1v1M9.6 3.5l.9.9M22.4 3.5l-.9.9M22 8h1" />
             </svg>
-            <span class="clock">秋季 · 晴天</span>
+            <span class="clock">18:25 黄昏 · 夏季 · 多云 · 火烧云晚霞</span>
           </span>
           <i class="split weather-place-sep" aria-hidden="true"></i>
           <span class="weather-place">临湾市　滨海大道</span>
@@ -238,7 +243,7 @@
                     <span id="brief-tag" class="tag">发车区</span>
                   </div>
                   <div class="brief-photo">
-                    <img id="brief-img" src="./media/hero-su7-clean.jpg" alt="临湾市地标实拍" />
+                    <img id="brief-img" src="./media/city-bay.jpg?v=59f91b77" loading="lazy" alt="滨海公园与跨湾大桥晚霞" />
                   </div>
                   <h2 id="brief-title" class="brief-title">滨海公园 · 跨湾起点</h2>
                   <p id="brief-desc" class="brief-desc"></p>
@@ -266,7 +271,7 @@
             <div class="garage-grid">
               <div class="garage-stage">
                 <div class="garage-photo-wrap">
-                  <img id="garage-photo" src="./media/su7-garage.jpg" alt="车库实拍" />
+                  <img id="garage-photo" src="./media/su7-garage.jpg?v=f852af96" alt="车库实拍" />
                   <span id="garage-badge" class="garage-photo-badge">01 / 03 · XIAOMI SU7 Ultra</span>
                 </div>
                 <div id="garage-angles" class="angle-bar"></div>
@@ -302,9 +307,9 @@
 
             <div class="rt-grid">
               <div id="rt-compare-stage" class="compare-stage">
-                <img id="rt-before-img" src="./media/rt-storm-raster.jpg" alt="标准光栅渲染" />
+                <img id="rt-before-img" src="./media/rt-storm-raster.jpg?v=f1085d54" alt="标准光栅渲染" />
                 <div class="compare-after-wrap">
-                  <img id="rt-after-img" src="./media/rt-storm-full.jpg" alt="实时光追渲染" />
+                  <img id="rt-after-img" src="./media/rt-storm-full.jpg?v=caaf2aeb" alt="实时光追渲染" />
                 </div>
                 <span class="compare-label left">RASTER · 标准光栅渲染</span>
                 <span class="compare-label right">RT FULL · WebGL 2 GPU BVH 光追</span>
@@ -382,7 +387,7 @@
                 </div>
                 <h2 class="brief-title">PWA 桌面安装与本地离线运行</h2>
                 <p class="brief-desc">
-                  本仓库仅包含浏览器可直接运行的纯静态发布文件，运行时无任何第三方外部网络请求。推荐使用开启硬件加速与 WebGL 2 的桌面端 Chrome / Edge。
+                  推荐使用开启硬件加速与 WebGL 2 的桌面浏览器。首次加载后按任意键或点击进入主菜单。在「环境设置」可调节时刻、昼夜流速、季节和天气，在「游戏设置 → 声音」可试听音量变化。
                 </p>
                 <div class="code-box"># 克隆或解压本仓库后，启动本地静态 HTTP 服务（勿直接双击 file://）
 python3 -m http.server 5199 --bind 127.0.0.1
@@ -402,6 +407,6 @@ python3 -m http.server 5199 --bind 127.0.0.1
 
     <div id="portal-toast" class="portal-toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./site/app.js"></script>
+    <script type="module" src="./site/app.js?v=20261215"></script>
   </body>
 </html>

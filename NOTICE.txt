@@ -1,5 +1,18 @@
 Bay City Drive / 湾城疾驰
 
+# 湾城疾驰 · 座舱音效工程
+
+2026-12-14 逐页核对原作者和 Creative Commons 0。raw 目录保存 Freesound 提供的高码率 MP3 预览。三段均按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 使用。
+
+|来源|作者|取样位置与用途|
+|---|---|---|
+|[Switch Flip #1](https://freesound.org/people/IanStarGem/sounds/278205/)|IanStarGem|33 ms 附近，触发与拨片|
+|[rotary_swich_relay.wav](https://freesound.org/people/xdrav/sounds/112844/)|xdrav|1521 ms 附近，旋钮和回弹|
+|[Relay and loud click](https://freesound.org/people/bassmosphere/sounds/384701/)|bassmosphere|58 和 266 ms 附近，锁止与落点|
+
+安装 NumPy 和 FFmpeg 后运行 `python3 assets-source/audio/render.py`。脚本使用固定随机种子，合成低频、谐振、气流、提示音、启动和弦及循环底噪，将截取、变调、淡化后的实录瞬态叠入短音效。输出本地双声道 PCM 音效合辑和独立可循环环境层。启动音使用 D、A、E 的开放五度与九度。短音运行时再以四档速率、起音与力度变化轮换。
+
+
 Three.js
 
 The MIT License

@@ -242,6 +242,18 @@ body.is-loading .native-home {
   white-space: nowrap;
 }
 
+@media (min-width: 641px) {
+  .native-weather {
+    padding: 0.34em 0.88em;
+    border: 1px solid #ffffff24;
+    border-radius: 6px;
+    background: rgba(8, 13, 22, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 24px #0004;
+  }
+}
+
 .weather-group {
   display: inline-flex;
   align-items: center;
@@ -253,7 +265,7 @@ body.is-loading .native-home {
   letter-spacing: 0.05em;
 }
 
-.native-weather .sun-icon {
+.native-weather .weather-icon {
   color: var(--yellow);
 }
 
@@ -1626,7 +1638,7 @@ kbd {
     top: max(16px, env(safe-area-inset-top));
   }
   .native-weather .clock,
-  .native-weather .sun-icon,
+  .native-weather .weather-icon,
   .native-weather .split {
     display: none;
   }
@@ -1737,6 +1749,34 @@ kbd {
   .compare-label {
     font-size: 10px;
     padding: 4px 7px;
+  }
+}
+
+/* Keep both axles in the frame below the menu on portrait phones. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .hero-bg {
+    inset: auto 0 6%;
+    height: min(100vw, 57dvh);
+    background-size: 177% auto;
+    background-position: 80% 53%;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(transparent, black 38%, black 77%, transparent);
+  }
+  .native-home {
+    background: linear-gradient(180deg, #151f30 0%, transparent 46%, transparent 78%, #060911 100%);
+  }
+  .native-titleblock {
+    top: min(72px, 8.5dvh);
+  }
+  .native-titleblock h1 {
+    font-size: min(46px, 6dvh);
+  }
+  .native-nav {
+    margin-top: min(22px, 2.5dvh);
+    gap: min(5px, 0.5dvh);
+  }
+  .choice {
+    height: min(44px, 5dvh);
   }
 }
 
