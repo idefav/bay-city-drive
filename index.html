@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  湾城疾驰 · Bay City Drive — Interactive GTA-Style GitHub Pages Portal
+  湾城疾驰 · Bay City Drive — Native-Style Startup & Interactive GTA GitHub Pages Portal
   Copyright (c) 2026 idefav. All Rights Reserved.
   NON-COMMERCIAL PERSONAL RESEARCH ONLY. See ./LICENSE and ./NOTICE.txt.
 -->
@@ -9,55 +9,162 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#0a0f16" />
-    <meta name="description" content="湾城疾驰 Bay City Drive — WebGL 2 实时光线追踪 3D 城市驾驶游戏（互动式 GTA 门户 · 仅限个人研究，禁止商用）" />
+    <meta name="description" content="湾城疾驰 Bay City Drive — WebGL 2 实时光线追踪 3D 城市驾驶游戏（原生启动界面与 GTA 互动总控台 · 仅限个人研究，禁止商用）" />
     <meta name="copyright" content="Copyright (c) 2026 idefav. Non-Commercial Personal Research Only." />
     <link rel="icon" type="image/svg+xml" href="./site/icon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preload" as="image" href="./media/hero-su7-clean.jpg" />
     <link rel="stylesheet" href="./site/style.css" />
-    <title>湾城疾驰 · BAY CITY DRIVE — GTA 互动总控台</title>
+    <title>湾城疾驰 · BAY CITY DRIVE</title>
   </head>
-  <body>
-    <!-- GTA-style Loading Splash Screen -->
-    <div id="gta-loader" class="gta-loader" role="dialog" aria-label="湾城疾驰加载序幕">
-      <div class="loader-slides" aria-hidden="true">
-        <div class="loader-slide is-active" style="background-image:url('./media/su7-front45.jpg')"></div>
-        <div class="loader-slide" style="background-image:url('./media/rt-storm-full.jpg')"></div>
-        <div class="loader-slide" style="background-image:url('./media/m4-front45.jpg')"></div>
+  <body class="is-loading">
+    <!-- Native-Style Minimalist Loading Curtain -->
+    <section id="native-loading" class="native-loading" aria-label="湾城疾驰加载中">
+      <div class="brand"><i></i><i></i><i></i> BAY CITY DRIVE</div>
+      <h1>湾城疾驰</h1>
+      <div class="native-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <i id="loading-fill"></i>
       </div>
-      <div class="loader-top">
-        <div class="loader-badge">/// BAY CITY DRIVE · NON-COMMERCIAL RESEARCH BUILD</div>
-        <button id="loader-skip-btn" type="button" class="loader-skip">SKIP 跳过序幕</button>
-      </div>
-      <div class="loader-mid">
-        <span class="loader-kicker">WEBGL 2 · GPU BVH RAY TRACING</span>
-        <h1>湾城疾驰</h1>
-        <p>驾驶 Xiaomi SU7 Ultra、BMW M4 Competition 与 Xiaomi YU7 Pro 驰骋临湾市：实时光追倒影、四季动态雨雪、智能辅助驾驶与封路街道赛事。</p>
-      </div>
-      <div class="loader-bottom">
-        <div id="loader-tip" class="loader-tip">正在同步临湾市卫星路网与 GPU BVH 光追索引…</div>
-        <div class="loader-progress-wrap">
-          <div class="loader-progress-head">
-            <span>LOADING LINWAN CITY</span>
-            <span id="loader-pct">0%</span>
-          </div>
-          <div class="loader-bar"><i id="loader-bar-fill"></i></div>
-        </div>
-      </div>
+      <p id="loading-caption">正在加载临湾市</p>
+    </section>
+
+    <!-- Full-Bleed UI-Free 3D Render Backdrop (Crossfades on Q/E or Garage Selection) -->
+    <div id="hero-stage" class="hero-stage" aria-hidden="true">
+      <div class="hero-bg is-active" data-hero-vehicle="xiaomi-su7-ultra" style="background-image:url('./media/hero-su7-clean.jpg')"></div>
+      <div class="hero-bg" data-hero-vehicle="bmw-m4-g82" style="background-image:url('./media/hero-m4-clean.jpg')"></div>
+      <div class="hero-bg" data-hero-vehicle="xiaomi-yu7-pro" style="background-image:url('./media/hero-yu7-clean.jpg')"></div>
     </div>
 
-    <!-- Main GTA Pause Menu Shell -->
-    <div class="portal-shell">
-      <header class="gta-header">
-        <div class="gta-header-top">
-          <div class="brand-lockup">
-            <span class="brand-slashes" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="brand-titles">
-              <strong>湾城疾驰 · BAY CITY DRIVE</strong>
-              <span>LINWAN CITY INTERACTIVE GTA PORTAL · PERSONAL RESEARCH ONLY</span>
-            </div>
+    <!-- 1:1 Native Game Startup Screen -->
+    <main id="home-screen" class="native-home" aria-label="湾城疾驰主菜单">
+      <header class="native-top">
+        <div class="brand"><i></i><i></i><i></i> BAY CITY DRIVE</div>
+        <div class="native-weather">
+          <span class="weather-group">
+            <svg class="icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+            </svg>
+            <span class="clock">秋季 · 晴天</span>
+          </span>
+          <i class="split weather-place-sep" aria-hidden="true"></i>
+          <span class="weather-place">临湾市　滨海大道</span>
+          <i class="split" aria-hidden="true"></i>
+          <button id="home-radio-toggle" type="button" class="top-chip" aria-label="切换临湾电台" title="切换临湾电台">
+            <span class="dot"></span>
+            <span class="label">电台</span>
+          </button>
+          <button id="sound-toggle" type="button" class="top-icon-btn" aria-label="切换声音" title="切换声音">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path id="sound-icon-path" d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14" />
+            </svg>
+          </button>
+          <button id="fullscreen-toggle" type="button" class="top-icon-btn" aria-label="切换全屏" title="切换全屏">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="native-titleblock">
+        <h1>湾城疾驰</h1>
+        <div class="native-line">BAY CITY DRIVE</div>
+        <nav id="home-nav" class="native-nav" aria-label="主菜单导航">
+          <a class="choice selected" data-index="0" data-action="play" href="./play/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14l2-6q.4-1.5 2-1.5h10q1.6 0 2 1.5l2 6v4H3z M4 18v2m16-2v2M4 12h16M6 15h2m8 0h2M2 10h2m16 0h2" /></svg>
+            <span>开始驾驶</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7m7-14 7 7-7 7" /></svg>
+          </a>
+          <button type="button" class="choice" data-index="1" data-open-panel="map">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17" /></svg>
+            <span>世界地图</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7m7-14 7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="choice" data-index="2" data-open-panel="missions">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q4-2 8 0t7 0v10q-3 2-7 0t-8 0M10 4v4M15 9v4M5 9q4-2 8 0t7 0" /></svg>
+            <span>赛事选择</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7m7-14 7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="choice" data-index="3" data-open-panel="garage">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M3 10q9-4 18 0M3 12q7 0 8 9m10-9q-7 0-8 9M10.5 12a1.5 1.5 0 1 1 3 0 1.5 1.5 0 1 1-3 0" /></svg>
+            <span>我的车库</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7m7-14 7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="choice" data-index="4" data-open-panel="rt">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" /></svg>
+            <span>实时光追</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7m7-14 7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="choice" data-index="5" data-open-panel="controls">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12q3 0 4 10 0 5-5 1l-2-2H9l-2 2q-5 4-5-1Q3 6 6 6zM6 10h4M8 8v4m7-2h.3m2.5 2h.2" /></svg>
+            <span>操作说明</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7m7-14 7 7-7 7" /></svg>
+          </button>
+          <button type="button" class="choice" data-index="6" data-open-panel="brief">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h8m4 0h6M3 12h3m4 0h11M3 18h11m4 0h3M11 4v4h4V4zM6 10v4h4v-4zM14 16v4h4v-4z" /></svg>
+            <span>版权与安装</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7m7-14 7 7-7 7" /></svg>
+          </button>
+        </nav>
+      </section>
+
+      <footer class="native-bottom">
+        <div class="native-keyline">
+          <span class="key-item"><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+          <span class="key-item"><kbd>Enter</kbd> 确认</span>
+          <span class="key-item"><kbd>Q</kbd><kbd>E</kbd> 换车</span>
+          <span class="legal-inline">
+            个人研究 · 严禁商用
+            <a href="./LICENSE" target="_blank" rel="noopener">LICENSE</a>
+            <a href="https://github.com/idefav/bay-city-drive" target="_blank" rel="noopener">GitHub</a>
+          </span>
+        </div>
+
+        <button id="home-vehicle-switch" type="button" class="native-identity" title="点击或按 Q / E 切换展示座驾">
+          <div id="home-car-model" class="model">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 1L4 14h7l-1 9 10-14h-7z" /></svg>
+            <span>XIAOMI SU7 <b>Ultra</b></span>
+          </div>
+          <div id="home-car-spec" class="spec">
+            <i style="background:#ffcb00"></i>闪电黄<span class="split"></span>1,548 PS<span class="split"></span>AWD
+          </div>
+        </button>
+      </footer>
+    </main>
+
+    <!-- Native-Style Glassmorphic GTA Interactive Overlay Drawer -->
+    <div id="portal-overlay" class="portal-overlay" role="dialog" aria-modal="true" aria-label="临湾市互动总控台" hidden>
+      <div class="overlay-shell">
+        <header class="overlay-header">
+          <div class="overlay-bar-left">
+            <button id="overlay-close-btn" type="button" class="back-btn" aria-label="返回主菜单">
+              <span>← 主菜单</span>
+              <kbd>Esc</kbd>
+            </button>
+
+            <nav class="overlay-tabs" role="tablist" aria-label="互动面板切换">
+              <button type="button" class="gta-tab is-active" role="tab" aria-selected="true" data-tab="map">
+                <small>01</small><strong>世界地图</strong>
+              </button>
+              <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="garage">
+                <small>02</small><strong>我的车库</strong>
+              </button>
+              <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="rt">
+                <small>03</small><strong>实时光追</strong>
+              </button>
+              <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="missions">
+                <small>04</small><strong>赛事选择</strong>
+              </button>
+              <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="controls">
+                <small>05</small><strong>操作说明</strong>
+              </button>
+              <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="brief">
+                <small>06</small><strong>版权安装</strong>
+              </button>
+            </nav>
           </div>
 
-          <div class="hud-cluster">
+          <div class="overlay-hud-cluster">
             <button id="wanted-stars" type="button" class="wanted-box" data-level="0" aria-label="通缉星级">
               <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
             </button>
@@ -68,274 +175,229 @@
             </button>
 
             <a class="cta-secondary" href="./play/library.html">3D 建模库</a>
-            <a class="cta-primary" href="./play/">▶ 进入 3D 临湾市</a>
+            <a class="cta-primary" href="./play/">▶ 开始驾驶</a>
           </div>
-        </div>
+        </header>
 
-        <nav class="gta-tabs" role="tablist" aria-label="GTA 主菜单">
-          <button type="button" class="gta-tab is-active" role="tab" aria-selected="true" data-tab="map">
-            <small>01 · MAP</small>
-            <strong>临湾战术地图</strong>
-          </button>
-          <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="garage">
-            <small>02 · GARAGE</small>
-            <strong>传奇车库</strong>
-          </button>
-          <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="rt">
-            <small>03 · RAY TRACING</small>
-            <strong>光追终端</strong>
-          </button>
-          <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="missions">
-            <small>04 · MISSIONS</small>
-            <strong>竞速任务</strong>
-          </button>
-          <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="controls">
-            <small>05 · CONTROLS</small>
-            <strong>操作校准</strong>
-          </button>
-          <button type="button" class="gta-tab" role="tab" aria-selected="false" data-tab="brief">
-            <small>06 · BRIEF</small>
-            <strong>版权与安装</strong>
-          </button>
-        </nav>
-      </header>
+        <div class="portal-main">
+          <!-- TAB 1: MAP + PLAYABLE 2D GTA CRUISER -->
+          <section id="panel-map" class="tab-panel is-active" role="tabpanel">
+            <div class="map-layout">
+              <div class="map-stage">
+                <canvas id="linwan-map" aria-label="临湾市交互式战术巡航地图"></canvas>
 
-      <main class="portal-main">
-        <!-- TAB 1: MAP + PLAYABLE 2D GTA CRUISER -->
-        <section id="panel-map" class="tab-panel is-active" role="tabpanel">
-          <div class="map-layout">
-            <div class="map-stage">
-              <canvas id="linwan-map" aria-label="临湾市交互式战术巡航地图"></canvas>
-
-              <div class="map-overlay-top">
-                <div class="map-toolbar">
-                  <button id="map-cam-follow" type="button" class="map-btn is-active">跟随座驾</button>
-                  <button id="map-cam-overview" type="button" class="map-btn">全景俯瞰</button>
-                  <button id="map-reset-car" type="button" class="map-btn">复位发车点</button>
-                </div>
-                <div class="map-toolbar">
-                  <button id="map-route-free" type="button" class="map-btn is-gps">自由巡航</button>
-                  <button id="map-route-sprint" type="button" class="map-btn is-gps is-active">滨海冲刺 GPS</button>
-                  <button id="map-route-circuit" type="button" class="map-btn is-gps">湾城环赛 GPS</button>
-                </div>
-              </div>
-
-              <div id="map-banner" class="map-banner" role="status" aria-live="polite">
-                <strong>BAY CITY DRIVE</strong>
-                <span>欢迎抵达临湾市</span>
-              </div>
-
-              <div class="map-overlay-bottom">
-                <div class="cruiser-hud">
-                  <div class="cruiser-speed">
-                    <em id="cruiser-speed-num">000</em>
-                    <small>KM/H</small>
-                    <strong id="cruiser-car-name">XIAOMI SU7 Ultra</strong>
+                <div class="map-overlay-top">
+                  <div class="map-toolbar">
+                    <button id="map-cam-follow" type="button" class="map-btn is-active">跟随座驾</button>
+                    <button id="map-cam-overview" type="button" class="map-btn">全景俯瞰</button>
+                    <button id="map-reset-car" type="button" class="map-btn">复位</button>
                   </div>
-                  <div class="cruiser-meta">
-                    <span id="cruiser-street">跨湾大桥 · 限速 60</span>
-                    <span id="cruiser-coords">X:620 Z:790</span>
-                  </div>
-                  <div class="cruiser-hint">
-                    <kbd>WASD</kbd> 巡航　<kbd>Space</kbd> 漂移　<kbd>Shift</kbd> 氮气　<kbd>点击地图</kbd> 设紫线导航　<kbd>X</kbd> 消星
+                  <div class="map-toolbar">
+                    <button id="map-route-free" type="button" class="map-btn is-gps">自由</button>
+                    <button id="map-route-sprint" type="button" class="map-btn is-gps is-active">滨海冲刺</button>
+                    <button id="map-route-circuit" type="button" class="map-btn is-gps">湾城环赛</button>
                   </div>
                 </div>
 
-                <div class="touch-pad" aria-label="触控驾驶键">
-                  <button type="button" class="touch-btn" data-touch="boost" title="氮气加速">N2O</button>
-                  <button type="button" class="touch-btn" data-touch="up" title="加速">▲</button>
-                  <button type="button" class="touch-btn" data-touch="drift" title="手刹漂移">漂</button>
-                  <button type="button" class="touch-btn" data-touch="left" title="左转">◀</button>
-                  <button type="button" class="touch-btn" data-touch="down" title="制动倒车">▼</button>
-                  <button type="button" class="touch-btn" data-touch="right" title="右转">▶</button>
+                <div id="map-banner" class="map-banner" role="status" aria-live="polite">
+                  <strong>BAY CITY DRIVE</strong>
+                  <span>欢迎抵达临湾市</span>
+                </div>
+
+                <div class="map-overlay-bottom">
+                  <div class="cruiser-hud">
+                    <div class="cruiser-speed">
+                      <em id="cruiser-speed-num">000</em>
+                      <small>KM/H</small>
+                      <strong id="cruiser-car-name">XIAOMI SU7 Ultra</strong>
+                    </div>
+                    <div class="cruiser-meta">
+                      <span id="cruiser-street">跨湾大桥 · 限速 60</span>
+                      <span id="cruiser-coords">X:620 Z:790</span>
+                    </div>
+                    <div class="cruiser-hint">
+                      <kbd>WASD</kbd> 巡航　<kbd>Space</kbd> 漂移　<kbd>Shift</kbd> 氮气　<kbd>点地图</kbd> 设导航　<kbd>X</kbd> 消星
+                    </div>
+                  </div>
+
+                  <div class="touch-pad" aria-label="触控驾驶键">
+                    <button type="button" class="touch-btn" data-touch="boost" title="氮气加速">N2O</button>
+                    <button type="button" class="touch-btn" data-touch="up" title="加速">▲</button>
+                    <button type="button" class="touch-btn" data-touch="drift" title="手刹漂移">漂</button>
+                    <button type="button" class="touch-btn" data-touch="left" title="左转">◀</button>
+                    <button type="button" class="touch-btn" data-touch="down" title="制动倒车">▼</button>
+                    <button type="button" class="touch-btn" data-touch="right" title="右转">▶</button>
+                  </div>
                 </div>
               </div>
+
+              <aside class="map-sidebar">
+                <article class="gta-card">
+                  <div class="card-kicker">
+                    <span id="brief-en">BAY PARK LAUNCH</span>
+                    <span id="brief-tag" class="tag">发车区</span>
+                  </div>
+                  <div class="brief-photo">
+                    <img id="brief-img" src="./media/hero-su7-clean.jpg" alt="临湾市地标实拍" />
+                  </div>
+                  <h2 id="brief-title" class="brief-title">滨海公园 · 跨湾起点</h2>
+                  <p id="brief-desc" class="brief-desc"></p>
+                  <div id="brief-tip" class="brief-tip"></div>
+                  <div class="action-row">
+                    <a class="cta-primary" href="./play/">▶ 启动 3D 正式版</a>
+                    <button id="brief-gps-btn" type="button" class="cta-secondary">设紫色 GPS 导航</button>
+                  </div>
+                </article>
+
+                <article class="gta-card landmark-card">
+                  <div class="card-kicker">
+                    <span>LINWAN LANDMARKS · 地标快选</span>
+                    <span>9 BLIPS</span>
+                  </div>
+                  <div id="landmark-chips" class="landmark-chips"></div>
+                </article>
+              </aside>
             </div>
+          </section>
 
-            <aside class="map-sidebar">
+          <!-- TAB 2: GARAGE -->
+          <section id="panel-garage" class="tab-panel" role="tabpanel">
+            <div id="garage-selector" class="garage-selector"></div>
+            <div class="garage-grid">
+              <div class="garage-stage">
+                <div class="garage-photo-wrap">
+                  <img id="garage-photo" src="./media/su7-garage.jpg" alt="车库实拍" />
+                  <span id="garage-badge" class="garage-photo-badge">01 / 03 · XIAOMI SU7 Ultra</span>
+                </div>
+                <div id="garage-angles" class="angle-bar"></div>
+              </div>
+
               <article class="gta-card">
                 <div class="card-kicker">
-                  <span id="brief-en">BAY PARK LAUNCH</span>
-                  <span id="brief-tag" class="tag">发车区</span>
+                  <span>VEHICLE DOSSIER · 车型档案</span>
+                  <span class="tag">实车尺寸标定</span>
                 </div>
-                <div class="brief-photo">
-                  <img id="brief-img" src="./media/hero-home.jpg" alt="临湾市地标实拍" />
-                </div>
-                <h2 id="brief-title" class="brief-title">滨海公园 · 跨湾起点</h2>
-                <p id="brief-desc" class="brief-desc"></p>
-                <div id="brief-tip" class="brief-tip"></div>
+                <h2 id="garage-title" class="brief-title">XIAOMI SU7 Ultra</h2>
+                <p id="garage-subtitle" class="brief-desc"></p>
+                <div id="garage-tagline" class="brief-tip"></div>
+
+                <div id="garage-stats" class="stat-list"></div>
+                <div id="garage-specs" class="spec-grid"></div>
+
                 <div class="action-row">
-                  <a class="cta-primary" href="./play/">▶ 启动 3D 正式版进城</a>
-                  <button id="brief-gps-btn" type="button" class="cta-secondary">设为紫色 GPS 导航</button>
+                  <button id="garage-equip-btn" type="button" class="cta-primary">★ 设为主屏与地图座驾</button>
+                  <a class="cta-secondary" href="./play/">进入 3D 车库试驾</a>
+                  <a class="cta-secondary" href="./play/library.html">检视 3D 建模库</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TAB 3: RAY TRACING COMPARE -->
+          <section id="panel-rt" class="tab-panel" role="tabpanel">
+            <div class="rt-controls">
+              <div id="rt-climate-tabs" class="map-toolbar"></div>
+              <span class="hud-pill rt-guide">拖动中线滑块 · 对比光栅化 vs WebGL 2 GPU BVH 实时光追</span>
+            </div>
+
+            <div class="rt-grid">
+              <div id="rt-compare-stage" class="compare-stage">
+                <img id="rt-before-img" src="./media/rt-storm-raster.jpg" alt="标准光栅渲染" />
+                <div class="compare-after-wrap">
+                  <img id="rt-after-img" src="./media/rt-storm-full.jpg" alt="实时光追渲染" />
+                </div>
+                <span class="compare-label left">RASTER · 标准光栅渲染</span>
+                <span class="compare-label right">RT FULL · WebGL 2 GPU BVH 光追</span>
+                <div class="compare-divider"><div class="compare-handle">◀▶</div></div>
+                <input id="rt-compare-range" class="compare-range" type="range" min="4" max="96" value="52" aria-label="光追对比分界滑块" />
+              </div>
+
+              <article class="gta-card">
+                <div class="card-kicker">
+                  <span>REAL-TIME RAY TRACING</span>
+                  <span id="rt-climate-badge" class="tag">STORM + WET RT</span>
+                </div>
+                <h2 id="rt-climate-title" class="brief-title">暴雨 · 湿路倒影</h2>
+                <p id="rt-climate-summary" class="brief-desc"></p>
+                <div id="rt-climate-metrics" class="rt-pills"></div>
+                <div class="brief-tip">
+                  在 3D 正式版「游戏设置 → 光线追踪」可选「自动 · 流畅优先」或「画质优先」；按 V 进入摄影模式并静止镜头，画面将渐进累积至 128 次采样。
+                </div>
+                <div class="action-row">
+                  <a class="cta-primary" href="./play/">▶ 立即实机体验光追</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TAB 4: MISSIONS -->
+          <section id="panel-missions" class="tab-panel" role="tabpanel">
+            <div id="missions-grid" class="missions-grid"></div>
+          </section>
+
+          <!-- TAB 5: CONTROLS -->
+          <section id="panel-controls" class="tab-panel" role="tabpanel">
+            <div class="controls-header">
+              <div id="control-platform-tabs" class="map-toolbar">
+                <button type="button" class="map-btn is-active" data-platform="keyboard">键盘与鼠标（可按键实测）</button>
+                <button type="button" class="map-btn" data-platform="xbox">Xbox 标准手柄</button>
+                <button type="button" class="map-btn" data-platform="ps">PlayStation 手柄</button>
+              </div>
+              <a class="cta-primary" href="./play/">▶ 进游戏打开手柄自检面板</a>
+            </div>
+            <div id="key-tester-status" class="key-tester-status">
+              互动按键校准已就绪：直接敲击键盘上的 W / A / S / D / Space / V / M / P / T / C / R 等游戏键位即可点亮下方对应键帽。
+            </div>
+            <div id="controls-grid" class="controls-grid"></div>
+          </section>
+
+          <!-- TAB 6: BRIEF, LICENSE & LOCAL DEPLOY -->
+          <section id="panel-brief" class="tab-panel" role="tabpanel">
+            <div class="brief-grid">
+              <article class="gta-card">
+                <div class="card-kicker">
+                  <span>COPYRIGHT & LICENSE · 版权声明</span>
+                  <span class="tag">严禁商用</span>
+                </div>
+                <h2 class="brief-title">仅限个人学习与研究 · 禁止商业用途</h2>
+                <div class="license-alert">
+                  <strong>Copyright © 2026 idefav. All Rights Reserved.</strong><br />
+                  本作品（含浏览器游戏发布包、自制 3D 模型、光追 BVH 资产、烘焙光照、互动启动页及文档）仅授权个人用于非商业性质的在线体验、本地学习与技术研究。严禁用于任何商业盈利、广告变现、收费课程、二次镜像分发或未授权衍生发布。
+                </div>
+                <ul class="bullet-list">
+                  <li>独立个人技术研究演示，未获小米（Xiaomi）、宝马（BMW）或 Rockstar Games（GTA）任何官方授权；相关商标归各自权利人所有。</li>
+                  <li>随包分发的 Three.js / three-mesh-bvh / Meshopt（MIT）、Rapier 3D / Basis Universal（Apache-2.0）与 Poly Haven（CC0）继续遵循其各自原许可协议。</li>
+                </ul>
+                <div class="action-row">
+                  <a class="cta-secondary" href="./LICENSE" target="_blank" rel="noopener">查看完整 LICENSE</a>
+                  <a class="cta-secondary" href="./NOTICE.txt" target="_blank" rel="noopener">查看第三方 NOTICE.txt</a>
+                  <a class="cta-secondary" href="https://github.com/idefav/bay-city-drive" target="_blank" rel="noopener">GitHub 发布仓库</a>
                 </div>
               </article>
 
               <article class="gta-card">
                 <div class="card-kicker">
-                  <span>LINWAN LANDMARKS · 地标快选</span>
-                  <span>9 BLIPS</span>
+                  <span>BROWSER INSTALL & LOCAL RUN · 浏览器安装</span>
+                  <span class="tag">ZERO BACKEND</span>
                 </div>
-                <div id="landmark-chips" class="landmark-chips"></div>
-              </article>
-            </aside>
-          </div>
-        </section>
-
-        <!-- TAB 2: GARAGE -->
-        <section id="panel-garage" class="tab-panel" role="tabpanel">
-          <div id="garage-selector" class="garage-selector"></div>
-          <div class="garage-grid">
-            <div class="garage-stage">
-              <div class="garage-photo-wrap">
-                <img id="garage-photo" src="./media/su7-garage.jpg" alt="车库实拍" />
-                <span id="garage-badge" class="garage-photo-badge">01 / 03 · XIAOMI SU7 Ultra</span>
-              </div>
-              <div id="garage-angles" class="angle-bar"></div>
-            </div>
-
-            <article class="gta-card">
-              <div class="card-kicker">
-                <span>VEHICLE DOSSIER · 车型档案</span>
-                <span class="tag">实车尺寸标定</span>
-              </div>
-              <h2 id="garage-title" class="brief-title">XIAOMI SU7 Ultra</h2>
-              <p id="garage-subtitle" class="brief-desc"></p>
-              <div id="garage-tagline" class="brief-tip"></div>
-
-              <div id="garage-stats" class="stat-list"></div>
-              <div id="garage-specs" class="spec-grid"></div>
-
-              <div class="action-row">
-                <button id="garage-equip-btn" type="button" class="cta-primary">★ 设为地图巡航座驾</button>
-                <a class="cta-secondary" href="./play/">进入 3D 车库试驾</a>
-                <a class="cta-secondary" href="./play/library.html">检视 3D 建模库</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- TAB 3: RAY TRACING COMPARE -->
-        <section id="panel-rt" class="tab-panel" role="tabpanel">
-          <div class="rt-controls">
-            <div id="rt-climate-tabs" class="map-toolbar"></div>
-            <span class="hud-pill">拖动中线滑块 · 对比光栅化 vs WebGL 2 GPU BVH 实时光追</span>
-          </div>
-
-          <div class="rt-grid">
-            <div id="rt-compare-stage" class="compare-stage">
-              <img id="rt-before-img" src="./media/rt-storm-raster.jpg" alt="标准光栅渲染" />
-              <div class="compare-after-wrap">
-                <img id="rt-after-img" src="./media/rt-storm-full.jpg" alt="实时光追渲染" />
-              </div>
-              <span class="compare-label left">RASTER · 标准光栅渲染</span>
-              <span class="compare-label right">RT FULL · WebGL 2 GPU BVH 光追</span>
-              <div class="compare-divider"><div class="compare-handle">◀▶</div></div>
-              <input id="rt-compare-range" class="compare-range" type="range" min="4" max="96" value="52" aria-label="光追对比分界滑块" />
-            </div>
-
-            <article class="gta-card">
-              <div class="card-kicker">
-                <span>REAL-TIME RAY TRACING</span>
-                <span id="rt-climate-badge" class="tag">STORM + WET RT</span>
-              </div>
-              <h2 id="rt-climate-title" class="brief-title">暴雨 · 湿路倒影</h2>
-              <p id="rt-climate-summary" class="brief-desc"></p>
-              <div id="rt-climate-metrics" class="rt-pills"></div>
-              <div class="brief-tip">
-                在 3D 正式版「游戏设置 → 光线追踪」可选「自动 · 流畅优先」或「画质优先」；按 V 进入摄影模式并静止镜头，画面将渐进累积至 128 次采样。
-              </div>
-              <div class="action-row">
-                <a class="cta-primary" href="./play/">▶ 立即实机体验光追</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- TAB 4: MISSIONS -->
-        <section id="panel-missions" class="tab-panel" role="tabpanel">
-          <div id="missions-grid" class="missions-grid"></div>
-        </section>
-
-        <!-- TAB 5: CONTROLS -->
-        <section id="panel-controls" class="tab-panel" role="tabpanel">
-          <div class="controls-header">
-            <div id="control-platform-tabs" class="map-toolbar">
-              <button type="button" class="map-btn is-active" data-platform="keyboard">键盘与鼠标（可按键实测）</button>
-              <button type="button" class="map-btn" data-platform="xbox">Xbox 标准手柄</button>
-              <button type="button" class="map-btn" data-platform="ps">PlayStation 手柄</button>
-            </div>
-            <a class="cta-primary" href="./play/">▶ 进游戏打开手柄自检面板</a>
-          </div>
-          <div id="key-tester-status" class="key-tester-status">
-            互动按键校准已就绪：现在直接敲击键盘上的 W / A / S / D / Space / V / M / P / T / C / R 等游戏键位即可点亮下方对应键帽。
-          </div>
-          <div id="controls-grid" class="controls-grid"></div>
-        </section>
-
-        <!-- TAB 6: BRIEF, LICENSE & LOCAL DEPLOY -->
-        <section id="panel-brief" class="tab-panel" role="tabpanel">
-          <div class="brief-grid">
-            <article class="gta-card">
-              <div class="card-kicker">
-                <span>COPYRIGHT & LICENSE · 版权声明</span>
-                <span class="tag">严禁商用</span>
-              </div>
-              <h2 class="brief-title">仅限个人学习与研究 · 禁止商业用途</h2>
-              <div class="license-alert">
-                <strong>Copyright © 2026 idefav. All Rights Reserved.</strong><br />
-                本作品（含浏览器游戏发布包、自制 3D 模型、光追 BVH 资产、烘焙光照、GTA 互动门户及文档）仅授权个人用于非商业性质的在线体验、本地学习与技术研究。严禁用于任何商业盈利、广告变现、收费课程、二次镜像分发或未授权衍生发布。
-              </div>
-              <ul class="bullet-list">
-                <li>独立个人技术研究演示，未获小米（Xiaomi）、宝马（BMW）或 Rockstar Games（GTA）任何官方授权；相关商标归各自权利人所有。</li>
-                <li>随包分发的 Three.js / three-mesh-bvh / Meshopt（MIT）、Rapier 3D / Basis Universal（Apache-2.0）与 Poly Haven（CC0）继续遵循其各自原许可协议。</li>
-              </ul>
-              <div class="action-row">
-                <a class="cta-secondary" href="./LICENSE" target="_blank" rel="noopener">查看完整 LICENSE</a>
-                <a class="cta-secondary" href="./NOTICE.txt" target="_blank" rel="noopener">查看第三方 NOTICE.txt</a>
-                <a class="cta-secondary" href="https://github.com/idefav/bay-city-drive" target="_blank" rel="noopener">GitHub 发布仓库</a>
-              </div>
-            </article>
-
-            <article class="gta-card">
-              <div class="card-kicker">
-                <span>BROWSER INSTALL & LOCAL RUN · 浏览器安装</span>
-                <span class="tag">ZERO BACKEND</span>
-              </div>
-              <h2 class="brief-title">PWA 桌面安装与本地离线运行</h2>
-              <p class="brief-desc">
-                本仓库仅包含浏览器可直接运行的纯静态发布文件，运行时无任何第三方外部网络请求。推荐使用开启硬件加速与 WebGL 2 的桌面端 Chrome / Edge。
-              </p>
-              <div class="code-box"># 克隆或解压本仓库后，启动本地静态 HTTP 服务（勿直接双击 file://）
+                <h2 class="brief-title">PWA 桌面安装与本地离线运行</h2>
+                <p class="brief-desc">
+                  本仓库仅包含浏览器可直接运行的纯静态发布文件，运行时无任何第三方外部网络请求。推荐使用开启硬件加速与 WebGL 2 的桌面端 Chrome / Edge。
+                </p>
+                <div class="code-box"># 克隆或解压本仓库后，启动本地静态 HTTP 服务（勿直接双击 file://）
 python3 -m http.server 5199 --bind 127.0.0.1
 # 随后访问 http://127.0.0.1:5199/ 或 http://127.0.0.1:5199/play/</div>
-              <div class="action-row">
-                <button id="copy-local-cmd" type="button" class="cta-secondary">复制启动命令</button>
-                <button id="pwa-install-btn" type="button" class="cta-primary" hidden>⬇ 安装为浏览器桌面应用</button>
-                <a class="cta-primary" href="./play/">▶ 立即启动 3D 游戏</a>
-              </div>
-            </article>
-          </div>
-        </section>
-      </main>
-
-      <footer class="gta-footer">
-        <div class="footer-keys">
-          <span><kbd>Q</kbd><kbd>E</kbd> 切换菜单</span>
-          <span><kbd>1</kbd>–<kbd>6</kbd> 直达页面</span>
-          <span><kbd>WASD</kbd> 地图巡航</span>
-          <span><kbd>Space</kbd> 漂移</span>
-          <span><kbd>X</kbd> 消星</span>
+                <div class="action-row">
+                  <button id="copy-local-cmd" type="button" class="cta-secondary">复制启动命令</button>
+                  <button id="pwa-install-btn" type="button" class="cta-primary" hidden>⬇ 安装为浏览器桌面应用</button>
+                  <a class="cta-secondary" href="./play/library.html">3D 建模库</a>
+                  <a class="cta-primary" href="./play/">▶ 立即启动 3D 游戏</a>
+                </div>
+              </article>
+            </div>
+          </section>
         </div>
-        <div class="footer-legal">
-          <span>© 2026 idefav · 仅限个人研究，严禁商用</span>
-          <span>·</span>
-          <a href="./LICENSE" target="_blank" rel="noopener">LICENSE</a>
-          <span>·</span>
-          <a href="./NOTICE.txt" target="_blank" rel="noopener">NOTICE.txt</a>
-          <span>·</span>
-          <a href="https://github.com/idefav/bay-city-drive" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </footer>
+      </div>
     </div>
 
     <div id="portal-toast" class="portal-toast" role="status" aria-live="polite"></div>

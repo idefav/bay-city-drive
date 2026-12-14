@@ -122,7 +122,7 @@ export class LinwanMapGame {
 
     // Camera state: 'follow' tracks player cruiser; 'overview' allows free drag/zoom
     this.cameraMode = 'follow'
-    this.cam = { x: 620, z: 620, zoom: 0.72, targetZoom: 0.72 }
+    this.cam = { x: 240, z: 420, zoom: 0.78, targetZoom: 0.78 }
     this.activeRouteId = 'sprint'
     this.gpsTarget = null
     this.selectedLandmarkId = 'bay-park'
@@ -139,7 +139,7 @@ export class LinwanMapGame {
     this.dragMoved = false
     this.dragStart = { x: 0, y: 0, camX: 0, camZ: 0 }
 
-    this.active = true
+    this.active = false
     this.rafId = null
     this.lastTime = 0
     this.simTime = 0
@@ -147,6 +147,7 @@ export class LinwanMapGame {
 
     this.bindEvents()
     this.resize()
+    this.clampCamera()
     this.start()
   }
 
@@ -401,6 +402,21 @@ export class LinwanMapGame {
     this.canvas.width = Math.round(rect.width * dpr)
     this.canvas.height = Math.round(rect.height * dpr)
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    this.clampCamera()
+  }
+
+  clampCamera() {
+    const s = this.worldScale()
+    if (!s || !this.width || !this.height) return
+    const halfW = this.width / (2 * s)
+    const halfH = this.height / (2 * s)
+    const pad = 36
+    const minX = WORLD_BOUNDS.minX - pad + halfW
+    const maxX = WORLD_BOUNDS.maxX + pad - halfW
+    const minZ = WORLD_BOUNDS.minZ - pad + halfH
+    const maxZ = WORLD_BOUNDS.maxZ + pad - halfH
+    this.cam.x = minX <= maxX ? clamp(this.cam.x, minX, maxX) : 0
+    this.cam.z = minZ <= maxZ ? clamp(this.cam.z, minZ, maxZ) : 0
   }
 
   worldScale() {
@@ -480,6 +496,7 @@ export class LinwanMapGame {
       this.cam.x += (tx - this.cam.x) * followRate
       this.cam.z += (tz - this.cam.z) * followRate
     }
+    this.clampCamera()
 
     this.hudTick += dt
     if (this.hudTick >= 0.1) {
@@ -930,19 +947,6 @@ export class LinwanMapGame {
       const glyph =
         lm.kind === 'safehouse' ? 'H' : lm.kind === 'spawn' ? '⚑' : lm.kind === 'cbd' ? '★' : lm.kind === 'tunnel' ? 'T' : '◆'
       ctx.fillText(glyph, lm.x, lm.z + 0.5)
-
-      // Label pill
-      if (this.cam.zoom > 0.34 || selected) {
-        ctx.font = `700 ${Math.round(13 / Math.max(0.55, Math.min(1.1, this.cam.zoom)))}px "PingFang SC", system-ui, sans-serif`
-        const label = lm.name.split(' · ')[0]
-        const tw = ctx.measureText(label).width
-        const lh = 22 / Math.max(0.65, Math.min(1.1, this.cam.zoom))
-        const ly = lm.z + 24
-        ctx.fillStyle = selected ? 'rgba(255, 213, 38, 0.94)' : 'rgba(7, 10, 16, 0.82)'
-        ctx.fillRect(lm.x - tw * 0.5 - 7, ly - lh * 0.5, tw + 14, lh)
-        ctx.fillStyle = selected ? '#090b10' : '#f1f5f9'
-        ctx.fillText(label, lm.x, ly + 1)
-      }
     }
 
     // 11. Road name labels
@@ -1002,6 +1006,31 @@ export class LinwanMapGame {
     // 14. Player hero cruiser vehicle
     this.drawPlayerCar(ctx)
 
+    ctx.restore()
+
+    // 14b. Screen-space landmark pills with safe-area bounds (never clipped or under top toolbar)
+    const topSafe = w < 640 ? 84 : 52
+    const bottomSafe = w < 640 ? h - 88 : h - 102
+    ctx.save()
+    ctx.font = '700 12px "PingFang SC", system-ui, sans-serif'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    for (const lm of LANDMARKS) {
+      const selected = lm.id === this.selectedLandmarkId
+      if (this.cam.zoom <= 0.34 && !selected) continue
+      const pt = this.worldToScreen(lm.x, lm.z)
+      if (pt.x < 16 || pt.x > w - 16 || pt.y < topSafe || pt.y > bottomSafe) continue
+      const label = lm.name.split(' · ')[0]
+      const tw = ctx.measureText(label).width
+      const pillW = tw + 14
+      const pillH = 20
+      const lx = clamp(pt.x, pillW * 0.5 + 10, w - pillW * 0.5 - 10)
+      const ly = clamp(pt.y + 18, topSafe + pillH * 0.5 + 2, bottomSafe - pillH * 0.5)
+      ctx.fillStyle = selected ? 'rgba(255, 219, 35, 0.95)' : 'rgba(7, 10, 16, 0.84)'
+      ctx.fillRect(lx - pillW * 0.5, ly - pillH * 0.5, pillW, pillH)
+      ctx.fillStyle = selected ? '#14171a' : '#f1f5f9'
+      ctx.fillText(label, lx, ly + 0.5)
+    }
     ctx.restore()
 
     // 15. Police red/blue screen vignette when wanted

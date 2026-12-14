@@ -1,11 +1,10 @@
-// Bay City Drive · GTA Interactive Portal Controller
+// Bay City Drive · Native Startup Screen & Glassmorphic GTA Overlay Controller
 // Copyright (c) 2026 idefav. Non-Commercial Personal Research Only.
 
 import { GtaAudioEngine } from './audio.js'
 import {
   CONTROL_MAPPINGS,
   LANDMARKS,
-  LOADING_TIPS,
   MISSIONS,
   RT_CLIMATES,
   VEHICLES,
@@ -18,15 +17,30 @@ const RADIO_LABELS = {
   synth: 'RADIO: BAY SYNTH',
   midnight: 'RADIO: MIDNIGHT',
 }
+const RADIO_SHORT = {
+  off: '电台',
+  synth: 'SYNTH',
+  midnight: 'LO-FI',
+}
+const ICON_PATHS = {
+  audio: 'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',
+  mute: 'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',
+  power: 'M14 1L4 14h7l-1 9 10-14h-7z',
+  wheel:
+    'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M3 10q9-4 18 0M3 12q7 0 8 9m10-9q-7 0-8 9M10.5 12a1.5 1.5 0 1 1 3 0 1.5 1.5 0 1 1-3 0',
+}
 
 const audio = new GtaAudioEngine()
 
 const state = {
+  overlayOpen: false,
+  homeIndex: 0,
   activeTab: 'map',
   selectedVehicleId: VEHICLES[0].id,
   garageAngleIdx: 0,
   rtClimateId: RT_CLIMATES[0].id,
   controlPlatform: 'keyboard',
+  muted: false,
   deferredInstallPrompt: null,
 }
 
@@ -62,72 +76,203 @@ function getVehicle(id = state.selectedVehicleId) {
   return VEHICLES.find((v) => v.id === id) ?? VEHICLES[0]
 }
 
-/* ==================== 1. GTA LOADING SPLASH ==================== */
-function initLoader() {
-  const loader = $('#gta-loader')
-  if (!loader) return
+/* ==================== 1. NATIVE MINIMALIST LOADING CURTAIN ==================== */
+function initLoadingCurtain() {
+  const curtain = $('#native-loading')
+  const fill = $('#loading-fill')
+  const params = new URLSearchParams(window.location.search)
+  const skip =
+    params.get('skipIntro') === '1' ||
+    params.has('panel') ||
+    sessionStorage.getItem('bcd_native_home_ready') === '1'
 
-  const skipImmediately =
-    sessionStorage.getItem('bcd_portal_loaded') === '1' ||
-    new URLSearchParams(window.location.search).get('skipIntro') === '1'
+  const finish = () => {
+    sessionStorage.setItem('bcd_native_home_ready', '1')
+    if (fill) fill.style.width = '100%'
+    document.body.classList.remove('is-loading')
+    curtain?.classList.add('is-hidden')
+  }
 
-  if (skipImmediately) {
-    loader.classList.add('is-hidden')
+  if (!curtain || skip) {
+    finish()
     return
   }
 
-  const slides = Array.from(loader.querySelectorAll('.loader-slide'))
-  const tipEl = $('#loader-tip')
-  const pctEl = $('#loader-pct')
-  const barEl = $('#loader-bar-fill')
-
-  let pct = 0
-  let slideIdx = 0
-  let tipIdx = 0
-  let closed = false
-
-  const closeLoader = () => {
-    if (closed) return
-    closed = true
-    clearInterval(progressTimer)
-    clearInterval(slideTimer)
-    sessionStorage.setItem('bcd_portal_loaded', '1')
-    loader.classList.add('is-hidden')
-    window.removeEventListener('keydown', onAnyKey)
+  if (fill) fill.style.width = '48%'
+  let done = false
+  const complete = () => {
+    if (done) return
+    done = true
+    if (fill) fill.style.width = '100%'
+    setTimeout(finish, 140)
   }
 
-  const onAnyKey = () => closeLoader()
-  window.addEventListener('keydown', onAnyKey, { once: true })
-  $('#loader-skip-btn')?.addEventListener('click', () => {
-    audio.playConfirm()
-    closeLoader()
-  })
-
-  const progressTimer = setInterval(() => {
-    pct = Math.min(100, pct + 7)
-    if (pctEl) pctEl.textContent = `${pct}%`
-    if (barEl) barEl.style.width = `${pct}%`
-    if (pct >= 100) {
-      setTimeout(closeLoader, 240)
-    }
-  }, 115)
-
-  const slideTimer = setInterval(() => {
-    slides[slideIdx]?.classList.remove('is-active')
-    slideIdx = (slideIdx + 1) % slides.length
-    slides[slideIdx]?.classList.add('is-active')
-    tipIdx = (tipIdx + 1) % LOADING_TIPS.length
-    if (tipEl) tipEl.textContent = LOADING_TIPS[tipIdx]
-  }, 950)
+  // Dismiss as soon as the primary hero backdrop finishes decoding (or 750ms max cap)
+  const probe = new Image()
+  probe.src = getVehicle().heroImage
+  const timer = setTimeout(complete, 750)
+  const onReady = () => {
+    clearTimeout(timer)
+    complete()
+  }
+  if (probe.complete) {
+    onReady()
+  } else {
+    probe.addEventListener('load', onReady, { once: true })
+    probe.addEventListener('error', onReady, { once: true })
+  }
 }
 
-/* ==================== 2. PAUSE MENU TABS & HUD ==================== */
+/* ==================== 2. NATIVE HOME STARTUP SCREEN ==================== */
+function renderHomeVehicle() {
+  const car = getVehicle()
+  document.querySelectorAll('.hero-bg').forEach((bg) => {
+    bg.classList.toggle('is-active', bg.dataset.heroVehicle === car.id)
+  })
+
+  const modelEl = $('#home-car-model')
+  if (modelEl) {
+    const isElectric = car.powerKind === 'electric'
+    const iconCls = isElectric ? 'icon' : 'icon wheel-icon'
+    const path = isElectric ? ICON_PATHS.power : ICON_PATHS.wheel
+    modelEl.innerHTML = `<svg class="${iconCls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg><span>${car.brand} ${car.model} <b>${car.trim}</b></span>`
+  }
+
+  const specEl = $('#home-car-spec')
+  if (specEl) {
+    specEl.innerHTML = `<i style="background:${car.colorHex}"></i>${car.colorName}<span class="split"></span>${car.power}<span class="split"></span>${car.driveLayout}`
+  }
+}
+
+function selectHomeMenu(index, playSfx = false) {
+  const choices = Array.from(document.querySelectorAll('#home-nav .choice'))
+  if (!choices.length) return
+  state.homeIndex = ((index % choices.length) + choices.length) % choices.length
+  choices.forEach((el, idx) => el.classList.toggle('selected', idx === state.homeIndex))
+  if (playSfx) audio.playTab()
+}
+
+function cycleVehicle(delta) {
+  const idx = VEHICLES.findIndex((v) => v.id === state.selectedVehicleId)
+  const next = VEHICLES[(idx + delta + VEHICLES.length) % VEHICLES.length]
+  state.selectedVehicleId = next.id
+  state.garageAngleIdx = 0
+  renderHomeVehicle()
+  mapGame?.setVehicle(next)
+  updateActiveCarLabel()
+  renderGarage()
+  audio.playBlip()
+}
+
+function syncAudioUi() {
+  const mode = audio.radioMode
+  const isOn = mode !== 'off' && !state.muted
+
+  const overlayRadio = $('#radio-toggle')
+  if (overlayRadio) {
+    overlayRadio.classList.toggle('is-on', isOn)
+    overlayRadio.querySelector('.label').textContent = RADIO_LABELS[mode]
+  }
+
+  const homeRadio = $('#home-radio-toggle')
+  if (homeRadio) {
+    homeRadio.classList.toggle('is-on', isOn)
+    homeRadio.querySelector('.label').textContent = RADIO_SHORT[mode]
+  }
+
+  const soundPath = $('#sound-icon-path')
+  if (soundPath) {
+    soundPath.setAttribute('d', state.muted ? ICON_PATHS.mute : ICON_PATHS.audio)
+  }
+}
+
+function toggleRadio() {
+  if (state.muted) {
+    state.muted = audio.setMuted(false)
+  }
+  const mode = audio.cycleRadio()
+  syncAudioUi()
+  audio.playConfirm()
+  showToast(mode === 'off' ? '临湾电台已关闭' : `已切换电台：${RADIO_LABELS[mode]}`)
+}
+
+function openOverlay(tabId = 'map', silent = false) {
+  const target = TAB_ORDER.includes(tabId) ? tabId : 'map'
+  state.overlayOpen = true
+  const overlay = $('#portal-overlay')
+  if (overlay) overlay.hidden = false
+  switchTab(target, silent)
+  if (!silent) audio.playConfirm()
+}
+
+function closeOverlay(silent = false) {
+  if (!state.overlayOpen) return
+  state.overlayOpen = false
+  const overlay = $('#portal-overlay')
+  if (overlay) overlay.hidden = true
+  mapGame?.setActive(false)
+  if (!silent) audio.playTab()
+}
+
+function initHomeControls() {
+  const nav = $('#home-nav')
+  nav?.addEventListener('pointerover', (e) => {
+    const choice = e.target.closest('.choice')
+    if (!choice) return
+    const idx = Number(choice.dataset.index)
+    if (!Number.isNaN(idx) && idx !== state.homeIndex) {
+      selectHomeMenu(idx, true)
+    }
+  })
+
+  nav?.addEventListener('click', (e) => {
+    const choice = e.target.closest('.choice')
+    if (!choice) return
+    const panel = choice.dataset.openPanel
+    if (panel) {
+      e.preventDefault()
+      selectHomeMenu(Number(choice.dataset.index), false)
+      openOverlay(panel)
+    }
+  })
+
+  $('#home-vehicle-switch')?.addEventListener('click', () => {
+    cycleVehicle(1)
+    const car = getVehicle()
+    showToast(`当前展示：${car.brand} ${car.name}（${car.colorName}）`)
+  })
+
+  $('#home-radio-toggle')?.addEventListener('click', toggleRadio)
+
+  $('#sound-toggle')?.addEventListener('click', () => {
+    state.muted = audio.setMuted(!state.muted)
+    syncAudioUi()
+    showToast(state.muted ? '门户音效已静音' : '门户音效已开启')
+  })
+
+  $('#fullscreen-toggle')?.addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen()
+      } else {
+        await document.exitFullscreen()
+      }
+    } catch {
+      showToast('当前浏览器环境不支持自动全屏')
+    }
+  })
+
+  renderHomeVehicle()
+  syncAudioUi()
+}
+
+/* ==================== 3. OVERLAY TABS, HUD & KEYBOARD ==================== */
 function switchTab(tabId, silent = false) {
   if (!TAB_ORDER.includes(tabId)) return
   state.activeTab = tabId
   if (!silent) audio.playTab()
 
-  document.querySelectorAll('.gta-tab').forEach((btn) => {
+  document.querySelectorAll('.overlay-tabs .gta-tab').forEach((btn) => {
     const active = btn.dataset.tab === tabId
     btn.classList.toggle('is-active', active)
     btn.setAttribute('aria-selected', String(active))
@@ -136,7 +281,11 @@ function switchTab(tabId, silent = false) {
     panel.classList.toggle('is-active', panel.id === `panel-${tabId}`)
   })
 
-  mapGame?.setActive(tabId === 'map')
+  const mapVisible = state.overlayOpen && tabId === 'map'
+  mapGame?.setActive(mapVisible)
+  if (mapVisible) {
+    requestAnimationFrame(() => mapGame?.resize())
+  }
 }
 
 function renderWantedStars(level) {
@@ -144,14 +293,19 @@ function renderWantedStars(level) {
   if (!box) return
   box.dataset.level = String(level)
   box.classList.toggle('is-alert', level > 0)
-  box.title = level > 0 ? `当前通缉 ${level} 星 · 点击呼叫消星（或驾车驶入南湾花园安全屋）` : '通缉星级：安全（在地图飙车或闯红灯将触发通缉）'
+  box.title =
+    level > 0
+      ? `当前通缉 ${level} 星 · 点击呼叫消星（或驾车驶入南湾花园安全屋）`
+      : '通缉星级：安全（在地图飙车或闯红灯将触发通缉）'
   box.querySelectorAll('.star').forEach((star, idx) => {
     star.classList.toggle('is-lit', idx < level)
   })
 }
 
-function initHeaderControls() {
-  document.querySelectorAll('.gta-tab').forEach((btn) => {
+function initOverlayControls() {
+  $('#overlay-close-btn')?.addEventListener('click', () => closeOverlay())
+
+  document.querySelectorAll('.overlay-tabs .gta-tab').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab))
   })
 
@@ -164,19 +318,40 @@ function initHeaderControls() {
     }
   })
 
-  const radioBtn = $('#radio-toggle')
-  radioBtn?.addEventListener('click', () => {
-    const mode = audio.cycleRadio()
-    radioBtn.classList.toggle('is-on', mode !== 'off')
-    radioBtn.querySelector('.label').textContent = RADIO_LABELS[mode]
-    audio.playConfirm()
-    showToast(mode === 'off' ? '临湾电台已关闭' : `已切换电台：${RADIO_LABELS[mode]}`)
-  })
+  $('#radio-toggle')?.addEventListener('click', toggleRadio)
 
-  // Global keyboard shortcuts (Q / E cycle Pause Menu tabs, 1-6 jump tabs, X clear wanted)
   window.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+
+    // Home screen native keyboard navigation
+    if (!state.overlayOpen) {
+      if (e.code === 'ArrowUp' || e.code === 'KeyW') {
+        e.preventDefault()
+        selectHomeMenu(state.homeIndex - 1, true)
+      } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+        e.preventDefault()
+        selectHomeMenu(state.homeIndex + 1, true)
+      } else if (e.code === 'Enter' || e.code === 'Space') {
+        e.preventDefault()
+        const activeChoice = document.querySelectorAll('#home-nav .choice')[state.homeIndex]
+        if (activeChoice) activeChoice.click()
+      } else if (e.code === 'KeyQ') {
+        cycleVehicle(-1)
+      } else if (e.code === 'KeyE') {
+        cycleVehicle(1)
+      } else if (/^Digit[1-6]$/.test(e.code)) {
+        openOverlay(TAB_ORDER[Number(e.code.slice(-1)) - 1])
+      }
+      return
+    }
+
+    // Overlay shortcuts
+    if (e.code === 'Escape') {
+      e.preventDefault()
+      closeOverlay()
+      return
+    }
     if (state.activeTab === 'controls') {
       handleControlKeyTest(e)
       return
@@ -195,7 +370,7 @@ function initHeaderControls() {
   })
 }
 
-/* ==================== 3. TAB 1: MAP + BRIEFING ==================== */
+/* ==================== 4. TAB 1: MAP + BRIEFING ==================== */
 function renderLandmarkBrief(lm) {
   $('#brief-tag').textContent = lm.tag
   $('#brief-en').textContent = lm.en
@@ -206,12 +381,19 @@ function renderLandmarkBrief(lm) {
   $('#brief-tip').textContent = lm.tips
 
   const gpsBtn = $('#brief-gps-btn')
-  if (gpsBtn) {
-    gpsBtn.dataset.landmarkId = lm.id
-  }
+  if (gpsBtn) gpsBtn.dataset.landmarkId = lm.id
   document.querySelectorAll('#landmark-chips .chip-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.landmarkId === lm.id)
   })
+}
+
+function updateActiveCarLabel() {
+  const car = getVehicle()
+  const el = $('#cruiser-car-name')
+  if (el) {
+    el.textContent = `${car.brand} ${car.name}`
+    el.style.color = car.colorHex
+  }
 }
 
 function initMapTab() {
@@ -297,7 +479,6 @@ function initMapTab() {
     showToast('座驾已复位至跨湾大桥南端发车点')
   })
 
-  // Touch / Mouse pad buttons for driving without keyboard
   document.querySelectorAll('[data-touch]').forEach((btn) => {
     const key = btn.dataset.touch
     const down = (e) => {
@@ -318,16 +499,7 @@ function initMapTab() {
   syncMapButtons()
 }
 
-function updateActiveCarLabel() {
-  const car = getVehicle()
-  const el = $('#cruiser-car-name')
-  if (el) {
-    el.textContent = `${car.brand} ${car.name} (${car.colorName})`
-    el.style.color = car.colorHex
-  }
-}
-
-/* ==================== 4. TAB 2: GARAGE ==================== */
+/* ==================== 5. TAB 2: GARAGE ==================== */
 function renderGarage() {
   const car = getVehicle()
   const selector = $('#garage-selector')
@@ -350,6 +522,7 @@ function renderGarage() {
       state.selectedVehicleId = btn.dataset.vehicleId
       state.garageAngleIdx = 0
       audio.playTab()
+      renderHomeVehicle()
       renderGarage()
     })
   }
@@ -417,16 +590,17 @@ function initGarageTab() {
 
   $('#garage-equip-btn')?.addEventListener('click', () => {
     const car = getVehicle()
+    renderHomeVehicle()
     mapGame?.setVehicle(car)
     updateActiveCarLabel()
     audio.playConfirm()
-    showToast(`已将 ${car.brand} ${car.name} 设为临湾地图巡航座驾`)
+    showToast(`已将 ${car.brand} ${car.name} 设为主屏展示与地图巡航座驾`)
     switchTab('map', true)
     showMapBanner({ kind: 'passed', title: `${car.brand} ${car.name}`, subtitle: `已交付临湾地图 · 极速 ${car.topSpeedKmh} km/h` })
   })
 }
 
-/* ==================== 5. TAB 3: RAY TRACING COMPARE ==================== */
+/* ==================== 6. TAB 3: RAY TRACING COMPARE ==================== */
 function renderRtClimate(climateId) {
   const climate = RT_CLIMATES.find((c) => c.id === climateId) ?? RT_CLIMATES[0]
   state.rtClimateId = climate.id
@@ -459,15 +633,13 @@ function initRtTab() {
 
   const slider = $('#rt-compare-range')
   const stage = $('#rt-compare-stage')
-  const updateSplit = (val) => {
-    stage?.style.setProperty('--split', `${val}%`)
-  }
+  const updateSplit = (val) => stage?.style.setProperty('--split', `${val}%`)
   slider?.addEventListener('input', (e) => updateSplit(e.target.value))
   updateSplit(slider?.value ?? 52)
   renderRtClimate(state.rtClimateId)
 }
 
-/* ==================== 6. TAB 4: MISSIONS ==================== */
+/* ==================== 7. TAB 4: MISSIONS ==================== */
 function initMissionsTab() {
   const root = $('#missions-grid')
   if (!root) return
@@ -512,7 +684,7 @@ function initMissionsTab() {
   })
 }
 
-/* ==================== 7. TAB 5: CONTROLS + KEY TESTER ==================== */
+/* ==================== 8. TAB 5: CONTROLS + KEY TESTER ==================== */
 function renderControls(platform) {
   state.controlPlatform = platform
   document.querySelectorAll('#control-platform-tabs .map-btn').forEach((btn) => {
@@ -556,10 +728,9 @@ function initControlsTab() {
   renderControls('keyboard')
 }
 
-/* ==================== 8. TAB 6: BRIEF, PWA & COPY ==================== */
+/* ==================== 9. TAB 6: BRIEF, PWA & COPY ==================== */
 function initBriefTab() {
-  const copyBtn = $('#copy-local-cmd')
-  copyBtn?.addEventListener('click', async () => {
+  $('#copy-local-cmd')?.addEventListener('click', async () => {
     const cmd = 'python3 -m http.server 5199 --bind 127.0.0.1'
     try {
       await navigator.clipboard.writeText(cmd)
@@ -574,9 +745,7 @@ function initBriefTab() {
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault()
     state.deferredInstallPrompt = e
-    if (installBtn) {
-      installBtn.hidden = false
-    }
+    if (installBtn) installBtn.hidden = false
   })
 
   installBtn?.addEventListener('click', async () => {
@@ -593,8 +762,9 @@ function initBriefTab() {
 
 /* ==================== BOOTSTRAP ==================== */
 function boot() {
-  initLoader()
-  initHeaderControls()
+  initLoadingCurtain()
+  initHomeControls()
+  initOverlayControls()
   initMapTab()
   initGarageTab()
   initRtTab()
@@ -602,9 +772,19 @@ function boot() {
   initControlsTab()
   initBriefTab()
 
-  // Read-only telemetry handle for automated verification
+  // Optional deep link (?panel=map|garage|rt|missions|controls|brief)
+  const panelParam = new URLSearchParams(window.location.search).get('panel')
+  if (panelParam && TAB_ORDER.includes(panelParam)) {
+    openOverlay(panelParam, true)
+  }
+
   window.__BAY_CITY_PORTAL__ = {
+    openOverlay,
+    closeOverlay,
+    cycleVehicle,
     getState: () => ({
+      overlayOpen: state.overlayOpen,
+      homeIndex: state.homeIndex,
       activeTab: state.activeTab,
       selectedVehicleId: state.selectedVehicleId,
       rtClimateId: state.rtClimateId,

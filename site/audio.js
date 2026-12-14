@@ -14,6 +14,17 @@ export class GtaAudioEngine {
     this.step = 0
   }
 
+  setMuted(muted) {
+    this.sfxMuted = Boolean(muted)
+    if (this.master && this.ctx) {
+      this.master.gain.setTargetAtTime(this.sfxMuted ? 0 : 0.28, this.ctx.currentTime, 0.02)
+    }
+    if (this.sfxMuted && this.radioMode !== 'off') {
+      this.setRadio('off')
+    }
+    return this.sfxMuted
+  }
+
   ensureContext() {
     if (this.ctx) {
       if (this.ctx.state === 'suspended') {
