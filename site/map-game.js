@@ -1,7 +1,7 @@
 // Dual-Mode GTA Tactical Map + Playable 2D Linwan City Mini-Cruiser Engine
 // Copyright (c) 2026 idefav. Non-Commercial Personal Research Only.
 
-import { INTERSECTIONS, LANDMARKS, RACES, ROADS, WATER_POLYGON, WORLD_BOUNDS } from './data.js?v=20261215'
+import { INTERSECTIONS, LANDMARKS, RACES, ROADS, WATER_POLYGON, WORLD_BOUNDS } from './data.js?v=20261223'
 
 const ROAD_WIDTHS = {
   express: 26,

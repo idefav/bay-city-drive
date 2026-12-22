@@ -1106,7 +1106,7 @@ kbd {
 /* ==================== TAB 2: GARAGE ==================== */
 .garage-selector {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 10px;
 }
@@ -1612,7 +1612,16 @@ kbd {
   .overlay-hud-cluster .hud-pill {
     display: none;
   }
-  .garage-selector,
+  .garage-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .car-tab {
+    padding: 7px;
+    gap: 4px;
+    overflow-wrap: anywhere;
+  }
+  .car-tab .swatch { display: none; }
   .missions-grid,
   .brief-grid {
     grid-template-columns: 1fr;
@@ -1680,7 +1689,8 @@ kbd {
     padding: 0;
   }
   .native-identity .model {
-    font-size: 21px;
+    font-size: clamp(15px, 4.4vw, 21px);
+    white-space: normal;
   }
   .native-identity .spec {
     font-size: 12px;

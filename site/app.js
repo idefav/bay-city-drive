@@ -8,8 +8,8 @@ import {
   MISSIONS,
   RT_CLIMATES,
   VEHICLES,
-} from './data.js?v=20261215'
-import { LinwanMapGame } from './map-game.js?v=20261215'
+} from './data.js?v=20261223'
+import { LinwanMapGame } from './map-game.js?v=20261223'
 
 const TAB_ORDER = ['map', 'garage', 'rt', 'missions', 'controls', 'brief']
 const RADIO_LABELS = {
@@ -131,6 +131,13 @@ function renderHomeVehicle() {
   const car = getVehicle()
   $('.native-weather .clock').textContent = car.heroWeather.label
   $('.native-weather .weather-icon path').setAttribute('d', ICON_PATHS[car.heroWeather.icon])
+  if (!document.querySelector(`[data-hero-vehicle="${car.id}"]`)) {
+    const bg = document.createElement('div')
+    bg.className = 'hero-bg'
+    bg.dataset.heroVehicle = car.id
+    bg.style.backgroundImage = `url('${car.heroImage}')`
+    $('#hero-stage').append(bg)
+  }
   document.querySelectorAll('.hero-bg').forEach((bg) => {
     bg.classList.toggle('is-active', bg.dataset.heroVehicle === car.id)
   })
@@ -513,7 +520,7 @@ function renderGarage() {
       (v) => `
       <button type="button" class="car-tab" data-vehicle-id="${v.id}" style="--car-color:${v.colorHex}">
         <div>
-          <small>${v.year} · ${v.brand}</small>
+          <small>${[v.year, v.brand].filter(Boolean).join(' · ')}</small>
           <strong>${v.name}</strong>
           <small>${v.colorName} · ${v.power}</small>
         </div>
@@ -550,22 +557,26 @@ function renderGarage() {
     .join('')
 
   $('#garage-title').textContent = `${car.brand} ${car.name}`
-  $('#garage-subtitle').textContent = `${car.year} · ${car.colorName} · ${car.drivetrain}`
+  $('#garage-subtitle').textContent = [car.year, car.colorName, car.drivetrain].filter(Boolean).join(' · ')
   $('#garage-tagline').textContent = car.tagline
 
-  const statLabels = [
+  const statLabels = car.stats ? [
     ['极速表现', car.stats.topSpeed],
     ['弹射加速', car.stats.acceleration],
     ['制动效能', car.stats.braking],
     ['弯道操控', car.stats.handling],
     ['全路况抓地', car.stats.traction],
+  ] : [
+    ['极速 km/h', car.topSpeedKmh, 440],
+    ['扭矩 N·m', car.torqueNm, 1600],
+    ['红线 rpm', car.redlineRpm, 9000],
   ]
   $('#garage-stats').innerHTML = statLabels
     .map(
-      ([label, val]) => `
+      ([label, val, max = 100]) => `
       <div class="stat-row">
         <span>${label}</span>
-        <div class="stat-track"><div class="stat-fill" style="width:${val}%"></div></div>
+        <div class="stat-track"><div class="stat-fill" style="width:${100 * val / max}%"></div></div>
         <strong>${val}</strong>
       </div>`,
     )
@@ -573,9 +584,9 @@ function renderGarage() {
 
   $('#garage-specs').innerHTML = [
     ['最大功率', car.power],
-    ['0–100 km/h', car.zeroTo100],
+    car.zeroTo100 ? ['0–100 km/h', car.zeroTo100] : ['驱动形式', car.driveLayout],
     ['极速上限', `${car.topSpeedKmh} km/h`],
-    ['整备质量', car.mass],
+    [car.zeroTo100 ? '整备质量' : '半载总质量', car.mass],
     ['长 × 宽 × 高', car.dimensions],
     ['标定轴距', car.wheelbase],
   ]

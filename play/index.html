@@ -9,11 +9,13 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%2309090a'/%3E%3Cpath d='M2 36L17 10h10L12 36zm15 0L32 10h12L29 36z' fill='%23ffd526'/%3E%3C/svg%3E"
     />
     <title>湾城疾驰 · BAY CITY DRIVE</title>
-    <script type="module" crossorigin src="./assets/game-inEYqEd-.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DcWkDuqe.js">
-    <link rel="modulepreload" crossorigin href="./assets/registry-D_p9vDNI.js">
+    <script type="module" crossorigin src="./assets/game-Dqh64EJZ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/roster-C5CykXA_.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-Dh38KpTN.js">
+    <link rel="modulepreload" crossorigin href="./assets/expression-CkN3D5-Q.js">
+    <link rel="modulepreload" crossorigin href="./assets/registry-BVr8q_97.js">
     <link rel="modulepreload" crossorigin href="./assets/physics-CKC5f6tm.js">
-    <link rel="stylesheet" crossorigin href="./assets/game-BPJ4iBSI.css">
+    <link rel="stylesheet" crossorigin href="./assets/game-Dul4S2xF.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -22,7 +24,7 @@
     <main id="screen"></main>
     <aside id="photo-tools" hidden>
       <strong id="photo-label"></strong>
-      <span>拖动环视　滚轮变距　Q / E 换车　Z / X 变焦　K 切换时段　H 隐藏　V 返回驾驶</span>
+      <span>拖动环视　滚轮变距　Q / E 换目标　F 人物取景　Z / X 变焦　K 切换时段　H 隐藏　V 返回驾驶</span>
     </aside>
     <section id="hud" hidden>
       <div id="race-info"></div>
@@ -30,6 +32,7 @@
       <div id="message"></div>
       <div class="radar">
         <canvas id="map" width="528" height="396"></canvas> <strong id="street"></strong>
+        <button id="touch-map" type="button" aria-label="打开世界地图" hidden></button>
       </div>
       <div id="hints"><kbd>C</kbd> 视角　<kbd>V</kbd> 定格　 <kbd>R</kbd> 复位　 <kbd>Esc</kbd> 暂停</div>
       <div class="speed">
@@ -40,6 +43,7 @@
         <footer><span id="hud-vehicle">XIAOMI SU7 Ultra</span> <span id="assist">TCS　ABS</span></footer>
       </div>
       <div id="countdown"></div>
+      <div id="touch-controls" hidden></div>
     </section>
     <button id="ignition" hidden aria-label="按任意键进入">
       <span class="start-mark">

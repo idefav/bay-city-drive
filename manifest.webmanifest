@@ -12,21 +12,21 @@
   "categories": ["games", "entertainment"],
   "screenshots": [
     {
-      "src": "./media/hero-home.jpg?v=9f1223f5",
+      "src": "./media/hero-home.jpg?v=52962e7b",
       "sizes": "1920x1080",
       "type": "image/jpeg",
       "form_factor": "wide",
       "label": "SU7 Ultra 与跨湾大桥晚霞"
     },
     {
-      "src": "./media/yu7-grid.jpg?v=84660dc1",
+      "src": "./media/yu7-grid.jpg?v=82bdc602",
       "sizes": "1920x1080",
       "type": "image/jpeg",
       "form_factor": "wide",
       "label": "湾城环赛六车发车格"
     },
     {
-      "src": "./media/winter-drive.jpg?v=e9750555",
+      "src": "./media/winter-drive.jpg?v=b6f6861a",
       "sizes": "1920x1080",
       "type": "image/jpeg",
       "form_factor": "wide",
